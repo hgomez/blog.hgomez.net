@@ -54,11 +54,15 @@ My test bench is modest by design:
 - **CPU:** Intel Core i5 (12th gen)
 - **RAM:** 32 GB DDR4
 - **GPU:** NVIDIA GeForce RTX 3060 (12 GB)
-- Strata draws only **17 W** at the wall during generation, GPU at 46 °C.
+- Strata draws **around 150 W at the wall** during generation (Strata engine plus the RTX 3060 together), GPU at 46 °C.
 
 On this bench, generation runs at **around 120 tokens/s, with peaks at 160 tokens/s**, far beyond the point where reading is the bottleneck. Prefill is measured at **~1,378 tokens/s**, so even a 10k-token prompt is digested in a few seconds. VRAM usage stays **between 9 and 10 GB** on the 12 GB card (Strata caches 4,544 experts and streams the rest over PCIe).
 
 ![Strata model state dashboard on the RTX 3060: 114.6 tok/s decode, 1,378 tok/s prefill, 10.0 GB VRAM used](strata-qwen.png)
+
+The power draw tells the same story: measured at the wall with a Zigbee smart plug, the whole setup (Strata engine plus RTX 3060) sits around **150 W** during generation bursts, and drops back to idle in between.
+
+![Wall power measured with a Zigbee smart plug: bursts around 150 W during generation, idle in between](strata-qwen-power.png)
 
 The request log tells the same story: sustained 108–153 tok/s across prompts of 1.5k to 12k tokens, with a ~95% VRAM hit rate.
 
