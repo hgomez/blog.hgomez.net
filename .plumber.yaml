@@ -1,0 +1,14 @@
+# Plumber (https://getplumber.io) policy overlay for this repo.
+# Extends the built-in baseline; only the deltas are listed here.
+# Generate/inspect the full config with: plumber config view
+version: "2.0"
+extends: plumber:default
+github:
+  controls:
+    # CTRL-713: jdx/mise-action is the official action of the mise project
+    # (jdx, author of mise/usage) and is pinned by commit SHA in the
+    # workflows, but its repo has too few stars for the minimumStars floor
+    # (20000), so it is trusted by exact entry instead.
+    githubActionMustComeFromAuthorizedSources:
+      trustedGithubActions:
+        - jdx/mise-action
