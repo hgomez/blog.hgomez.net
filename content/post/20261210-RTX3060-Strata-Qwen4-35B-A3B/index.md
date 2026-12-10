@@ -76,6 +76,8 @@ strata connect
 
 to get the setup instructions for your tool of choice.
 
+On my side, I drive Strata from [pi](https://pi.dev), my coding agent, with the [pi-strata plugin](https://pi.dev/packages/pi-strata?name=strata) installed. It wires pi straight to the local engine, no configuration needed. I mostly run Qwen4 in **High** reasoning mode, and it holds up well on coding tasks.
+
 ## Verdict
 
 **Local LLM is real.** A 35B MoE model generating 120+ tokens per second on a GPU that cost a few hundred euros, fully offline, with no account and no per-token billing, this is exactly where local AI should be. The RTX 3060 is not the bottleneck you think it is.
