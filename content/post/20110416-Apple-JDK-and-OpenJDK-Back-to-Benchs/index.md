@@ -1,5 +1,6 @@
 +++
 title = 'Apple JDK and OpenJDK - Back to Benchs'
+aliases = [ "/post/20110416-Apple-JDK-and-OpenJDK-Back-to-Benchs/" ]
 date = 2011-04-16T13:20:23+02:00
 draft = false
 tags = [ 'Benchmarks', 'OpenJDK', 'OSX'  ]

@@ -1,5 +1,6 @@
 +++
 title = 'New Blog using Hugo'
+aliases = [ "/post/20240702-HugoBlog/" ]
 date = 2024-07-02T13:20:23+02:00
 draft = false
 tags = [ 'asdf', 'Hugo' ]

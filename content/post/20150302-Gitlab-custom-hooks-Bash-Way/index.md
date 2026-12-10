@@ -1,5 +1,6 @@
 +++
 title = 'Gitlab custom hooks - Bash Way'
+aliases = [ "/post/20150302-Gitlab-custom-hooks-Bash-Way/" ]
 date = 2015-03-02T13:20:23+02:00
 draft = false
 tags = [ 'Git', 'GitLab' ]

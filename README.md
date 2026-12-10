@@ -1,112 +1,61 @@
 # blog.hgomez.net
 
-My blog was hosted on Wordpress, then Octopress, then Hutspot.
+My personal blog, built with [Hugo](https://gohugo.io/) and the [Stack theme](https://themes.gohugo.io/themes/hugo-theme-stack/) (v4), deployed to GitHub Pages via GitHub Actions.
 
-I'm switching it to [Hugo](https://gohugo.io/), which seems well-supported and has a ton of plugins and themes, and GitHub Pages integration is very simple via GitHub Action.
+History: WordPress → Octopress → Hutspot → Hugo.
 
+## Stack
 
-## Setup
+Everything is pinned in [`mise.toml`](mise.toml) — mise is the single entrypoint
+for both humans and agents:
 
-I installed Hugo using the asdf
+- **Hugo** 0.172.0
+- **Dart Sass** 1.109.0 (installed from the official release via mise's `http` backend; Hugo calls `sass --embedded`, so the native build is required)
+- **usage** 7.6.0 (the task scripts are [Usage specs](https://usage.jdx.dev))
+- **Theme**: hugo-theme-stack v4.0.4, vendored in `themes/`
 
-```
-asdf plugin add hugo
-asdf install hugo latest
-asdf global hugo latest
-```
+## Local setup
 
-Then I installed extended hugo 
+Install [mise](https://mise.jdx.dev/) once, then:
 
-```
-hugo version 
-
-hugo v0.142.0-1f746a872442e66b6afd47c8c04ac42dc92cdb6f+extended darwin/amd64 BuildDate=2025-01-22T12:20:52Z VendorInfo=gohugoio
-```
-Hugo is 0.142.0, install same extended version with asdf
-
-```
-asdf install hugo extended_0.142.0
-asdf global hugo extended_0.142.0
+```bash
+mise trust      # trust this repo's config (one time)
+mise install    # install Hugo, Dart Sass and usage
 ```
 
-## First site
+## Tasks
 
-I used PaperMod, latest version is 7.0, Feb 2023, so I just download tarball
+Every operation is a task file in [`.mise/tasks/`](.mise/tasks), described with
+[Usage](https://usage.jdx.dev): each one supports `--help` and parses its own
+arguments and flags.
 
-```
-mkdir Documents/Perso
-hugo new site blog.hgomez.net
-cd blog.hgomez.net
-git init
+| Task | What it does |
+| --- | --- |
+| `mise run serve` | Dev server with live reload (`-p/--port`, `--drafts`, `--bind`, `--no-livereload`) |
+| `mise run build` | Production build into `public/` (`--drafts`, `--base-url`) |
+| `mise run check` | CI-style validation: build + assertions on key outputs |
+| `mise run clean` | Remove `public/`, `resources/` and the Hugo build lock |
+| `mise run new-post "<title>"` | Scaffold a draft post bundle under `content/post/` |
+| `mise run redirects` | Ensure every post keeps its legacy `/post/<slug>/` alias |
+| `mise run theme-update` | Update the vendored theme to the latest v4 release |
 
-# Grab latest PaperMod (latest release 7.0 didn't works as expected)
-curl -L https://github.com/adityatelange/hugo-PaperMod/archive/master.zip -Os
-cd themes
-unzip ../master.zip
-mv hugo-PaperModmaster/ PaperMod
-cd ..
-rm -f master.zip
+Pass task arguments after `--`:
 
-# Activation PaperMode Theme
-echo "theme = 'PaperMode'" >> hugo.toml
-```
-
-Start Hugo Server
-
-```
-hugo server
-...
-
-
-                   | EN  
--------------------+-----
-  Pages            | 10  
-  Paginator pages  |  0  
-  Non-page files   |  0  
-  Static files     |  1  
-  Processed images |  0  
-  Aliases          |  1  
-  Cleaned          |  0  
-
-Built in 38 ms
-Environment: "development"
-Serving pages from disk
-Running in Fast Render Mode. For full rebuilds on change: hugo server --disableFastRender
-Web Server is available at http://localhost:1313/ (bind address 127.0.0.1) 
-Press Ctrl+C to stop
+```bash
+mise run serve -- --port 8080
+mise run build -- --base-url https://example.org/
+mise run serve -- --help
 ```
 
-## Install GoatCounter support
+The CI (`.github/workflows/hugo.yaml`) installs the same tools via
+`jdx/mise-action` and runs the same `mise run build` task.
 
-### Add analytics support 
+## URLs
 
-Edit themes/PaperMod/layouts/_default/baseof.html
+- Posts: `/p/<slug>/` (see `permalinks` in `hugo.yaml`)
+- Old `/post/<slug>/` URLs are preserved through Hugo `aliases` in each post's
+  front matter; `mise run redirects` re-syncs them after adding or renaming posts.
 
-```
-<head>
-    {{- partial "head.html" . }}
-    {{ partialCached "analytics.html" . }}
-</head>
-```
+## Comments
 
-=>
-
-```
-<head>
-    {{- partial "head.html" . }}
-    {{ partialCached "analytics.html" . }}
-</head>
-```
-
-### Add GoatCounter Javascript
-
-Edit themes/PaperMod/layouts/partials/analytics.html 
-
-Replace xxxxxxxxxxxx by your GoatCounter Id
-
-```
-<script data-goatcounter="https://xxxxxxxxxxxx.goatcounter.com/count"
-        async src="https://gc.zgo.at/count.js"></script>
-```
-
-
+Disqus (`services.disqus.shortname` in `hugo.yaml`).

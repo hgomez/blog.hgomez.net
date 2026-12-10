@@ -1,5 +1,6 @@
 +++
 title = 'Apple JDK and OpenJDK – Core2Duo vs I7'
+aliases = [ "/post/20110413-Apple-JDK-with-OpenJDK–Core2Duo-vs-I7/" ]
 date = 2011-04-13T13:20:23+02:00
 draft = false
 tags = [ 'Benchmarks', 'OpenJDK', 'OSX'  ]

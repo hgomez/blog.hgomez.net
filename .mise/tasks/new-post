@@ -1,0 +1,28 @@
+#!/usr/bin/env -S usage bash
+#USAGE arg "<title>" help="Title of the new post"
+
+# Scaffold a new post bundle: content/post/<YYYYMMDD>-<slug>/index.md,
+# created as a draft so it does not appear until you flip draft: false.
+
+set -euo pipefail
+
+title=$usage_title
+slug=$(printf '%s' "$title" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+|-+$//g')
+[ -n "$slug" ] || { echo "ERROR: cannot derive a slug from '$title'" >&2; exit 1; }
+
+dir="content/post/$(date +%Y%m%d)-$slug"
+if [ -e "$dir" ]; then
+  echo "ERROR: $dir already exists" >&2
+  exit 1
+fi
+
+mkdir -p "$dir"
+cat > "$dir/index.md" <<EOF
+---
+title: "$title"
+date: $(date +%Y-%m-%dT%H:%M:%S%z)
+draft: true
+---
+EOF
+
+echo "Created $dir/index.md (draft: true)"

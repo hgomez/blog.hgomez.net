@@ -1,5 +1,6 @@
 +++
 title = 'Docker Build Multi Arch'
+aliases = [ "/post/20240726-Docker-Build-Multi-Arch/" ]
 date = 2024-07-26T12:10:23+02:00
 draft = false
 tags = [ 'Docker', 'Maven' ]

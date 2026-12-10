@@ -1,5 +1,6 @@
 +++
 title = 'Devoxx France 2024'
+aliases = [ "/post/20240424-DevoxxFr-2024/" ]
 date = 2024-04-24T13:20:23+02:00
 draft = false
 tags = [ 'DevOps', 'Talk', 'DevoxxFrance' ]

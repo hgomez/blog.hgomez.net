@@ -1,5 +1,6 @@
 +++
 title = 'Batch Rpm Signing'
+aliases = [ "/post/20111228-Batch-Rpm-Signing/" ]
 date = 2011-12-28T13:20:23+02:00
 draft = false
 tags = [ 'Expect', 'RPM', 'Signing' ]

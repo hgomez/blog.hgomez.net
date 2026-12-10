@@ -8,7 +8,7 @@ slug: "aboutme"
 #        params:
 #            icon: user
 comments: false
-image: aboutme/voxxed-by-denis.png
+image: voxxed-by-denis.png
 ---
 
 Hi !

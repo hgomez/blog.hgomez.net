@@ -2,17 +2,18 @@
 # Config
 #
 baseURL: "https://blog.hgomez.net/"
-languageCode: "en-us"
+locale: "en-us"
 title: "Rico's Blog"
-#theme: ["PaperMod"]
-theme: ["hugo-theme-stack"]
+theme: hugo-theme-stack
 hasCJKLanguage: false
-disqusShortname: "thericosblog"
-#paginate: 5
 defaultContentLanguage: "en"
-
-paginatioan:
+pagination:
   pagerSize: 5
+
+# Disqus comments
+services:
+  disqus:
+    shortname: "thericosblog"
 
 #
 # Markdown renderer configuration
@@ -56,35 +57,35 @@ menu:
       params:
         icon: "brand-linkedin"
   main:
+    - identifier: "home"
+      name: "Home"
+      url: "/"
+      params:
+        icon: "home"
     - identifier: "aboutme"
       name: "About Me"
       url: "/aboutme/"
       params:
-       icon: "user"
-    - identifier: ""
-      name: "Home"
-      url: "/"
-      params:
-       icon: "home"
+        icon: "user"
     - identifier: "archives"
       name: "Archives"
       url: "/archives/"
       params:
-       icon: "archives"
+        icon: "archives"
     - identifier: "search"
       name: "Search"
       url: "/search/"
       params:
-       icon: "search"
+        icon: "search"
 
 #
-# Params
+# Params
 #
 params:
   mainSections:
     - post
   rssFullContent: true
-  favicon: /favicon.png
+  favicon: img/favicon.png
   footer:
     since: 2010
     customText: ""
@@ -93,10 +94,7 @@ params:
     lastUpdated: Jan 02, 2006 15:04 MST
   sidebar:
     subtitle: Tech Advisor, OSS Advocate, Dev, QA and Ops.
-    avatar:
-      enabled: true
-      local: true
-      src: img/avatar.png
+    avatar: img/avatar.png
   article:
     headingAnchor: false
     math: false
@@ -106,109 +104,35 @@ params:
       default: Licensed under CC BY-NC-SA 4.0
   widgets:
     homepage:
-#      - type: search
-#      - type: archives
-#        params:
-#          limit: 5
       - type: categories
         params:
           limit: 5
       - type: tag-cloud
         params:
           limit: 10
-#    page:
-#      - type: toc
   opengraph:
     twitter:
       site: ""
       card: summary_large_image
-  defaultImage:
-    opengraph:
-      enabled: false
-      local: false
-      src: ""
   colorScheme:
     toggle: true
     default: auto
   imageProcessing:
-    cover:
+    thumbnail:
       enabled: true
     content:
       enabled: true
   comments:
     enabled: true
     provider: disqus
-    disqusjs:
-      shortname: ""
-      apiUrl: ""
-      apiKey: ""
-      admin: ""
-      adminLabel: ""
-    utterances:
-      repo: ""
-      issueTerm: pathname
-      label: ""
-    remark42:
-      host: ""
-      site: ""
-      locale: ""
-    vssue:
-      platform: ""
-      owner: ""
-      repo: ""
-      clientId: ""
-      clientSecret: ""
-      autoCreateIssue: false
-    waline:
-      serverURL: ""
-      lang: ""
-      visitor: ""
-      avatar: ""
-      emoji:
-        - https://cdn.jsdelivr.net/gh/walinejs/emojis/weibo
-      requiredMeta:
-        - name
-        - email
-        - url
-      placeholder: ""
-      locale:
-        admin: Admin
-    twikoo:
-      envId: ""
-      region: ""
-      path: ""
-      lang: ""
-    cactus:
-      defaultHomeserverUrl: https://matrix.cactus.chat:8448
-      serverName: cactus.chat
-      siteName: ""
-    giscus:
-      repo: ""
-      repoID: ""
-      category: ""
-      categoryID: ""
-      mapping: ""
-      lightTheme: ""
-      darkTheme: ""
-      reactionsEnabled: 1
-      emitMetadata: 0
-    gitalk:
-      owner: ""
-      admin: ""
-      repo: ""
-      clientID: ""
-      clientSecret: ""
-    cusdis:
-      host: ""
-      id: ""
 
 # Permalinks format of each content section
-permarlink:
+permalinks:
   post: "/p/:slug/"
   page: "/:slug/"
 
 # Related contents configuration
-related: 
+related:
   includeNewer: true
   threshold: 60
   toLower: false
@@ -217,8 +141,3 @@ related:
       weight: 100
     - name: "categories"
       weight: 200
-
-module:
-  imports: 
-    - path: hugo-theme-stack
-

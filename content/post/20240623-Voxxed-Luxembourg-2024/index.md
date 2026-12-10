@@ -1,5 +1,6 @@
 +++
 title = 'Voxxed Luxembourg 2024'
+aliases = [ "/post/20240623-Voxxed-Luxembourg-2024/" ]
 date = 2024-06-24T13:20:23+02:00
 draft = false
 tags = [ 'SRE', 'Talk', 'voxxedlu' ]

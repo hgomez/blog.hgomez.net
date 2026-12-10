@@ -1,5 +1,6 @@
 +++
 title = 'Hugo and GitHub'
+aliases = [ "/post/20240711-Hugo-GitHub/" ]
 date = 2024-07-11T01:20:23+02:00
 draft = false
 tags = [ 'Hugo', 'GitHub' ]

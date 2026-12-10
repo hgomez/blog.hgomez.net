@@ -1,5 +1,6 @@
 +++
 title = 'OpenJDK 7 on OSX and IntelliJ IDEA EAP'
+aliases = [ "/post/20110416-OpenJDK-7-on-OSX-and-IntelliJ-IDEA-EAP/" ]
 date = 2011-04-16T13:20:23+02:00
 draft = false
 tags = [ 'IntelliJ', 'OpenJDK', 'OSX'  ]

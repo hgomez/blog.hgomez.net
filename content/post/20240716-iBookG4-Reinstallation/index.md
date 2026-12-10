@@ -1,5 +1,6 @@
 +++
 title = 'iBook G4 Reinstallation'
+aliases = [ "/post/20240716-iBookG4-Reinstallation/" ]
 date = 2024-07-16T20:20:23+02:00
 draft = false
 tags = [ 'Macintosh', 'Vintage' ]

@@ -1,0 +1,30 @@
+#!/usr/bin/env -S usage bash
+# Ensure every post bundle declares a Hugo alias for its legacy /post/<slug>/ URL.
+# The permalinks moved to /p/:slug/, and Hugo generates the redirect pages at
+# build time from these aliases. Idempotent: safe to re-run after adding posts.
+#USAGE flag "-q --quiet" help="Suppress output"
+
+set -euo pipefail
+
+added=0
+for dir in content/post/*/; do
+  f="${dir}index.md"
+  [ -f "$f" ] || continue
+  slug=$(basename "$dir")
+  if grep -q '^aliases' "$f"; then
+    continue
+  fi
+  if head -1 "$f" | grep -q '^+++'; then
+    sed -i "0,/^title = .*/s//&\naliases = [ \"\/post\/$slug\/\" ]/" "$f"
+  elif head -1 "$f" | grep -q '^---'; then
+    sed -i "0,/^title:.*/s//&\naliases:\n  - \"/post/$slug/\"/" "$f"
+  else
+    echo "ERROR: unrecognized front matter in $f" >&2
+    exit 1
+  fi
+  added=$((added + 1))
+done
+
+if [ -z "${usage_quiet:-}" ]; then
+  echo "Added $added legacy alias(es); existing aliases left untouched."
+fi

@@ -1,0 +1,26 @@
+# mise is the single entrypoint for DevEx and AgentEx of this repository:
+# every tool is installed by mise, every operation is a task file in .mise/tasks/.
+#
+#   mise trust && mise install   # one-shot setup
+#   mise run serve               # dev server
+#   mise run build               # production build
+#   mise run check               # CI-style validation
+#   mise tasks                   # list everything
+#
+# Each task is a Usage script (https://usage.jdx.dev): run `mise run <task> -- --help`
+# for its arguments and flags.
+
+[tools]
+hugo = "0.172.0"
+usage = "7.6.0"
+
+# Dart Sass has no aqua/registry package with glibc-compatible binaries,
+# so it is installed from the official GitHub release via the http backend.
+[tools."http:dart-sass"]
+version = "1.109.0"
+url = "https://github.com/sass/dart-sass/releases/download/{{ version }}/dart-sass-{{ version }}-{{ os() }}-{{ arch() }}.tar.gz"
+bin_path = "dart-sass"
+
+[tools."http:dart-sass".platforms]
+windows-x64 = { url = "https://github.com/sass/dart-sass/releases/download/{{ version }}/dart-sass-{{ version }}-windows-{{ arch() }}.zip" }
+windows-arm64 = { url = "https://github.com/sass/dart-sass/releases/download/{{ version }}/dart-sass-{{ version }}-windows-{{ arch() }}.zip" }

@@ -1,5 +1,6 @@
 +++
 title = 'Maven JMeter Plugin'
+aliases = [ "/post/20101104-Maven-JMeter-Plugin/" ]
 date = 2010-11-04T13:20:23+02:00
 draft = false
 tags = [ 'JMeter', 'Maven' ]

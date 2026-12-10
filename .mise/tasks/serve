@@ -1,0 +1,14 @@
+#!/usr/bin/env -S usage bash
+#USAGE flag "-p --port <port>" help="Port to listen on" default="1313"
+#USAGE flag "--drafts" help="Include draft posts"
+#USAGE flag "--bind <addr>" help="Address to bind to"
+#USAGE flag "--no-livereload" help="Disable LiveReload"
+
+set -euo pipefail
+
+args=(server)
+[ -n "${usage_drafts:-}" ] && args+=(--drafts)
+[ -n "${usage_bind:-}" ] && args+=(--bind "$usage_bind")
+[ -n "${usage_no_livereload:-}" ] && args+=(--disableLiveReload)
+
+exec hugo "${args[@]}" --port "$usage_port"

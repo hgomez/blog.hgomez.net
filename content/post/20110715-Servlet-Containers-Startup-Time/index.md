@@ -1,5 +1,6 @@
 +++
 title = 'Servlet Containers Startup Time'
+aliases = [ "/post/20110715-Servlet-Containers-Startup-Time/" ]
 date = 2011-07-15T13:20:23+02:00
 draft = false
 tags = [ 'JBoss', 'Jetty', 'OSX', 'Tomcat' ]

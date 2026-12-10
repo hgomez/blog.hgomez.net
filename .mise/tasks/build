@@ -1,0 +1,13 @@
+#!/usr/bin/env -S usage bash
+#USAGE flag "--drafts" help="Include draft posts"
+#USAGE flag "--base-url <url>" help="Override the site baseURL (used by CI for GitHub Pages)"
+
+set -euo pipefail
+
+export HUGO_ENVIRONMENT="${HUGO_ENVIRONMENT:-production}"
+
+args=(--gc --minify)
+[ -n "${usage_drafts:-}" ] && args+=(--drafts)
+[ -n "${usage_base_url:-}" ] && args+=(--baseURL "$usage_base_url")
+
+exec hugo "${args[@]}"
