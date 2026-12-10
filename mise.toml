@@ -13,6 +13,9 @@
 [tools]
 hugo = "0.172.0"
 usage = "7.6.0"
+# Image optimization tools (used by the `images` task).
+"aqua:imagemagick" = "7.1.2-37"
+"aqua:oxipng" = "10.2.1"
 
 # Dart Sass has no aqua/registry package with glibc-compatible binaries,
 # so it is installed from the official GitHub release via the http backend.

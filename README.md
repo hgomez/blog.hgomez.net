@@ -6,12 +6,14 @@ History: WordPress → Octopress → Hutspot → Hugo.
 
 ## Stack
 
-Everything is pinned in [`mise.toml`](mise.toml) — mise is the single entrypoint
+Everything is pinned in [`mise.toml`](mise.toml) (with checksums in
+[`mise.lock`](mise.lock)) — mise is the single entrypoint
 for both humans and agents:
 
 - **Hugo** 0.172.0
 - **Dart Sass** 1.109.0 (installed from the official release via mise's `http` backend; Hugo calls `sass --embedded`, so the native build is required)
 - **usage** 7.6.0 (the task scripts are [Usage specs](https://usage.jdx.dev))
+- **ImageMagick** + **oxipng** (the `images` maintenance task)
 - **Theme**: hugo-theme-stack v4.0.4, vendored in `themes/`
 
 ## Local setup
@@ -37,6 +39,7 @@ arguments and flags.
 | `mise run clean` | Remove `public/`, `resources/` and the Hugo build lock |
 | `mise run new-post "<title>"` | Scaffold a draft post bundle under `content/post/` |
 | `mise run redirects` | Ensure every post keeps its legacy `/post/<slug>/` alias |
+| `mise run images` | Optimize content images (JPEG recompress, PNG lossless) |
 | `mise run theme-update` | Update the vendored theme to the latest v4 release |
 
 Pass task arguments after `--`:
