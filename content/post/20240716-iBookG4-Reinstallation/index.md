@@ -90,7 +90,7 @@ I started **Disk Utility**
 ![Select Hard Drive](i1.jpg)
 
 Internal hard drive selected, go to partition menu, 2 partitions here 
-![Partition Time](I2.jpg)
+![Partition Time](i2.jpg)
 
 **Disk Utility** proposed 2 partitions of 50% capacity, 18.6GB here
 ![2 Partitions](i3.jpg)
@@ -110,19 +110,19 @@ I quitted Disk Utility and started installation
 ![Installation](i7.jpg)
 
 Installation goes to the end, no more damaged sectors being encountered during copy. 
-![Installation Past Damaged](I8.jpg)
+![Installation Past Damaged](i8.jpg)
 
 Victory, the animated video by the end of installation
 
 ![End Of Installation](i9.jpg)
 
-![Installation Completed](I10.jpg)
+![Installation Completed](i10.jpg)
 
 Added an 256MB DDR 2700 DIMM, iBook have now 768MB of RAM 
-![256MB more](I11.jpg)
+![256MB more](i11.jpg)
 
 Apple update servers are still serving Mac OSX Leopard updates, first pass
-![Update Time](I12.jpg)
+![Update Time](i12.jpg)
 
 And the very latest PowerPC Java version, Java 6...
-![Java is up to date ...](I13.jpg)
+![Java is up to date ...](i13.jpg)

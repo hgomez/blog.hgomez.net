@@ -1,0 +1,60 @@
+#!/usr/bin/env -S usage bash
+# Optimize the images under content/ in place to keep the repository light:
+#   - JPEG: strip metadata and recompress (ImageMagick); the original is kept
+#     when the result would be larger.
+#   - PNG: lossless optimization with oxipng.
+# Run `mise run check` afterwards to confirm the site still builds.
+#USAGE flag "--jpeg-quality <q>" help="JPEG recompression quality (1-100)" default="85"
+#USAGE flag "--min-size <bytes>" help="Only recompress JPEGs larger than this many bytes" default="100000"
+#USAGE flag "-n --dry-run" help="Report what would change without touching files"
+
+set -euo pipefail
+
+total_before=0
+total_after=0
+changed=0
+
+process_jpeg() {
+  f=$1
+  before=$(stat -c%s "$f")
+  if [ "$before" -lt "$usage_min_size" ]; then
+    return
+  fi
+  tmp=$(mktemp --suffix=.jpg)
+  if ! convert "$f" -strip -quality "$usage_jpeg_quality" "$tmp" 2>/dev/null; then
+    rm -f "$tmp"
+    echo "WARN: ImageMagick failed on $f" >&2
+    return
+  fi
+  after=$(stat -c%s "$tmp")
+  if [ "$after" -lt "$before" ]; then
+    if [ -n "${usage_dry_run:-}" ]; then
+      echo "would shrink $f: $before -> $after"
+    else
+      mv "$tmp" "$f"
+      echo "shrunk $f: $before -> $after"
+    fi
+    total_before=$((total_before + before))
+    total_after=$((total_after + after))
+    changed=$((changed + 1))
+  else
+    rm -f "$tmp"
+  fi
+}
+
+while IFS= read -r -d '' f; do
+  process_jpeg "$f"
+done < <(find content -type f \( -iname "*.jpg" -o -iname "*.jpeg" \) -print0)
+
+png_count=0
+while IFS= read -r -d '' f; do
+  if [ -n "${usage_dry_run:-}" ]; then
+    echo "would optimize (lossless) $f"
+  else
+    oxipng -q -o2 --strip safe "$f" >/dev/null 2>&1 || echo "WARN: oxipng failed on $f" >&2
+  fi
+  png_count=$((png_count + 1))
+done < <(find content -type f -iname "*.png" -print0)
+
+saved=$((total_before - total_after))
+echo "JPEG: $changed file(s) shrunk, $saved bytes saved; PNG: $png_count losslessly optimized."
