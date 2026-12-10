@@ -44,6 +44,8 @@ strata launch
 
 Follow the prompts to download the engine for your GPU and the model, and you are chatting locally.
 
+In my case it was even simpler: I just grabbed the AppImage from the releases page, which also gave me the graphical UI on top of the engine, no install script needed.
+
 ## My experience on the RTX 3060
 
 My test bench is modest by design:

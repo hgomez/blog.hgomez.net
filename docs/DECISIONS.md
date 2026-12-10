@@ -2,6 +2,11 @@
 
 Chronological log of significant decisions in this repository.
 
+## 2026-12-10 — Writing style rules for posts
+
+- No LLM-sounding phrasing in articles, notably no em-dashes (`—`); use
+  commas or restructure the sentence instead. Recorded in `AGENTS.md`.
+
 ## 2026-12-10 — New article: local LLM on consumer hardware
 
 - Added post `content/post/20261210-RTX3060-Strata-Qwen4-35B-A3B/` covering
@@ -17,11 +22,24 @@ Chronological log of significant decisions in this repository.
 
 - Adopted [Plumber](https://getplumber.io) (pinned 0.7.36 via mise's `github`
   backend) to scan the GitHub Actions CI config; task `mise run plumber`.
+- Plumber must be **updated regularly**: keep the version pinned in `mise.lock`
+  fresh so the scan keeps up with new supply-chain checks.
+- Companion rule: all third-party GitHub Actions are pinned to a full commit
+  SHA (never a mutable tag), with least-privilege `permissions:`.
 
 ## 2025 — Repo slimming and legacy content fixes
 
 - Removed build artifacts and legacy content issues so the repo contains only
   source, tasks, and vendored theme.
+
+## 2024 — Image optimization with ImageMagick and oxipng
+
+- Adopted **ImageMagick** (strip metadata + recompress, quality 85) for JPEGs
+  and **oxipng** (lossless) for PNGs, wrapped in the `mise run images` task
+  that rewrites files under `content/` in place. Originals are kept before
+  optimizing; recompressed JPEGs are kept only when smaller. We should
+  consistently try to reduce image sizes with these tools to keep the repo
+  and the site light.
 
 ## 2024 — mise as the single entrypoint (DevEx/AgentEx)
 
