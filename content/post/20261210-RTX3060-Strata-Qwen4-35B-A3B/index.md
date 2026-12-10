@@ -8,11 +8,11 @@ categories = [ 'Tech' ]
 image = 'strata-qwen.png'
 +++
 
-Running a 35B-parameter MoE model on a 12 GB graphics card sounded impossible a couple of years ago. It is not — thanks to [Strata Engine](https://github.com/Niko1221/Strata) and its quantized pack of [Qwen4-35B-A3B](https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata).
+Running a 35B-parameter MoE model on a 12 GB graphics card sounded impossible a couple of years ago. It is not, thanks to [Strata Engine](https://github.com/Niko1221/Strata) and its quantized pack of [Qwen4-35B-A3B](https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata).
 
 ## What is Strata?
 
-Strata is a free, open source inference engine that runs big AI models on consumer hardware — one-click install for Windows, Linux and Mac, supporting Intel, AMD, Nvidia and Apple hardware. No account needed, and everything stays on your machine.
+Strata is a free, open source inference engine that runs big AI models on consumer hardware, one-click install for Windows, Linux and Mac, supporting Intel, AMD, Nvidia and Apple hardware. No account needed, and everything stays on your machine.
 
 The model I tested is Qwen4-35B-A3B, a Mixture-of-Experts model where only ~3B parameters are active per token. That makes it a great fit for modest GPUs: you get the quality of a 35B model at roughly the speed of a 3B one. More precisely, I ran the **GSQ-RCO-IQ3_XXS** quantization.
 
@@ -54,7 +54,7 @@ My test bench is modest by design:
 - **GPU:** NVIDIA GeForce RTX 3060 (12 GB)
 - Strata draws only **17 W** at the wall during generation, GPU at 46 °C.
 
-On this bench, generation runs at **around 120 tokens/s, with peaks at 160 tokens/s** — far beyond the point where reading is the bottleneck. Prefill is measured at **~1,378 tokens/s**, so even a 10k-token prompt is digested in a few seconds. VRAM usage stays **between 9 and 10 GB** on the 12 GB card (Strata caches 4,544 experts and streams the rest over PCIe).
+On this bench, generation runs at **around 120 tokens/s, with peaks at 160 tokens/s**, far beyond the point where reading is the bottleneck. Prefill is measured at **~1,378 tokens/s**, so even a 10k-token prompt is digested in a few seconds. VRAM usage stays **between 9 and 10 GB** on the 12 GB card (Strata caches 4,544 experts and streams the rest over PCIe).
 
 ![Strata model state dashboard on the RTX 3060: 114.6 tok/s decode, 1,378 tok/s prefill, 10.0 GB VRAM used](strata-qwen.png)
 
@@ -62,7 +62,7 @@ The request log tells the same story: sustained 108–153 tok/s across prompts o
 
 ![Strata recent requests: sustained 108-153 tok/s with ~95% VRAM hit rate](strata-chat.png)
 
-Nothing about this machine is exotic — it is an everyday desktop, not a workstation.
+Nothing about this machine is exotic, it is an everyday desktop, not a workstation.
 
 ## Strata for your coding tools
 
@@ -76,8 +76,8 @@ to get the setup instructions for your tool of choice.
 
 ## Verdict
 
-**Local LLM is real.** A 35B MoE model generating 120+ tokens per second on a GPU that cost a few hundred euros, fully offline, with no account and no per-token billing — this is exactly where local AI should be. The RTX 3060 is not the bottleneck you think it is.
+**Local LLM is real.** A 35B MoE model generating 120+ tokens per second on a GPU that cost a few hundred euros, fully offline, with no account and no per-token billing, this is exactly where local AI should be. The RTX 3060 is not the bottleneck you think it is.
 
 ---
 
-*Note: this article was drafted with the help of a local LLM — Qwen4-35B-A3B running through Strata Engine on the exact configuration described above (Fedora 45, Intel i5 12th gen, 32 GB DDR4, RTX 3060).*
+*Note: this article was drafted with the help of a local LLM, Qwen4-35B-A3B running through Strata Engine on the exact configuration described above (Fedora 45, Intel i5 12th gen, 32 GB DDR4, RTX 3060).*
