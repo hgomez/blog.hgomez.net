@@ -26,25 +26,11 @@ Strata ships the model in three packs depending on your GPU:
 | **Strata Balanced** | 22.64 GB | 24 GiB graphics card |
 | **Strata Ultra** | 28.08 GB | 32 GiB graphics card |
 
-With an RTX 3060 (12 GB), **Compact** is the one to use. I went with the GSQ-RCO-IQ3_XXS quantization of Qwen4-35B-A3B, which fits comfortably in that budget.
+With an RTX 3060 (12 GB), **Compact** was the one to use up to few days ago. I went with the recent GSQ-RCO-IQ3_XXS quantization of Qwen4-35B-A3B, which fits comfortably in that budget and it change everything.
 
 ## Installation
 
-On Linux, a single command does everything:
-
-```sh
-curl -fsSL --connect-timeout 15 --max-time 120 https://github.com/Niko1221/Strata/releases/latest/download/install.sh -o install.sh && sh install.sh
-```
-
-Then:
-
-```sh
-strata launch
-```
-
-Follow the prompts to download the engine for your GPU and the model, and you are chatting locally.
-
-In my case it was even simpler: I just grabbed the AppImage from the releases page, which also gave me the graphical UI on top of the engine, no install script needed.
+On Linux Fedora, I just grabbed the AppImage from the releases page, which also gave me the graphical UI on top of the engine, no install script needed.
 
 ## My experience on the RTX 3060
 
@@ -62,7 +48,7 @@ On this bench, generation runs at **around 120 tokens/s, with peaks at 160 token
 
 The power draw tells the same story: measured at the wall with a Zigbee smart plug, the whole setup (Strata engine plus RTX 3060) consumes an extra 150 W during generation bursts, and drops back to idle in between.
 
-![Wall power measured with a Zigbee smart plug: bursts around 150 W during generation, idle in between](strata-qwen-power.png)
+![Wall power measured with a Zigbee smart plug: bursts around 150 W extras during generation, idle in between](strata-qwen-power.png)
 
 The request log tells the same story: sustained 108–153 tok/s across prompts of 1.5k to 12k tokens, with a ~95% VRAM hit rate.
 
@@ -72,13 +58,7 @@ Nothing about this machine is exotic, it is an everyday desktop, not a workstati
 
 ## Strata for your coding tools
 
-Strata exposes OpenAI- and Anthropic-compatible APIs, so you can plug it into Claude Code, Codex CLI, OpenCode, or any other tool. Run:
-
-```sh
-strata connect
-```
-
-to get the setup instructions for your tool of choice.
+Strata exposes OpenAI- and Anthropic-compatible APIs, so you can plug it into Claude Code, Codex CLI, OpenCode, or any other tool.
 
 On my side, I drive Strata from [pi](https://pi.dev), my coding agent, with the [pi-strata plugin](https://pi.dev/packages/pi-strata?name=strata) installed. It wires pi straight to the local engine, no configuration needed. I mostly run Qwen4 in **High** reasoning mode, and it holds up well on coding tasks.
 
