@@ -60,7 +60,7 @@ On this bench, generation runs at **around 120 tokens/s, with peaks at 160 token
 
 ![Strata model state dashboard on the RTX 3060: 114.6 tok/s decode, 1,378 tok/s prefill, 10.0 GB VRAM used](strata-qwen.png)
 
-The power draw tells the same story: measured at the wall with a Zigbee smart plug, the whole setup (Strata engine plus RTX 3060) sits around **150 W** during generation bursts, and drops back to idle in between.
+The power draw tells the same story: measured at the wall with a Zigbee smart plug, the whole setup (Strata engine plus RTX 3060) consumes an extra 150 W during generation bursts, and drops back to idle in between.
 
 ![Wall power measured with a Zigbee smart plug: bursts around 150 W during generation, idle in between](strata-qwen-power.png)
 
