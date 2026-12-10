@@ -26,7 +26,7 @@ Strata ships the model in three packs depending on your GPU:
 | **Strata Balanced** | 22.64 GB | 24 GiB graphics card |
 | **Strata Ultra** | 28.08 GB | 32 GiB graphics card |
 
-With an RTX 3060 (12 GB), **Compact** was the one to use up to few days ago. I went with the recent GSQ-RCO-IQ3_XXS quantization of Qwen4-35B-A3B, which fits comfortably in that budget and it change everything.
+With an RTX 3060 (12 GB), **Compact** was the one to use up to few days ago. I went with the recent GSQ-RCO-IQ3_XXS quantization of Qwen4-35B-A3B with the new Strata 0.2.29, which fits comfortably in that budget and changed everything.
 
 ## Installation
 
