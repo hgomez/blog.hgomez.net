@@ -1,5 +1,6 @@
 +++
 title = 'RTX 3060, Strata, Qwen4-35B-A3B: Local LLM Is Real'
+aliases = [ "/post/20261210-RTX3060-Strata-Qwen4-35B-A3B/" ]
 date = 2026-12-10T10:00:00+01:00
 draft = false
 tags = [ 'AI', 'LLM', 'Homelab' ]
