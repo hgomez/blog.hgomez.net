@@ -1,0 +1,25 @@
+#!/usr/bin/env -S usage bash
+# Run a Plumber (https://getplumber.io) security scan of the repository's
+# CI/CD configuration (GitHub Actions workflows, permissions, branch
+# protection, unpinned actions, ...). Without a target, the project is
+# auto-detected from the git remote of the current directory.
+#
+# Auth: run `gh auth login`, or set GH_TOKEN with read access to the repo.
+# Exits non-zero when findings push the score below the gate (100 pts by
+# default, or --min-score).
+#USAGE arg "[target]" optional help="Repository to scan instead of the current one (e.g. owner/repo, or a full URL)"
+#USAGE flag "--min-score <grade>" help="Minimum Plumber Score letter to pass (A-E), e.g. B fails on C, D, E"
+#USAGE flag "--min-points <points>" help="Minimum Plumber Score points to pass (0-100)"
+#USAGE flag "--output <file>" help="Write the JSON report to a file"
+#USAGE flag "--github-url <host>" help="GitHub Enterprise Server API host"
+
+set -euo pipefail
+
+args=(analyze)
+[ -n "${usage_target:-}" ] && args+=("$usage_target")
+[ -n "${usage_min_score:-}" ] && args+=(--min-score "$usage_min_score")
+[ -n "${usage_min_points:-}" ] && args+=(--min-points "$usage_min_points")
+[ -n "${usage_output:-}" ] && args+=(--output "$usage_output")
+[ -n "${usage_github_url:-}" ] && args+=(--github-url "$usage_github_url")
+
+exec plumber "${args[@]}"

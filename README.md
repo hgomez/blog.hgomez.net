@@ -13,6 +13,7 @@ for both humans and agents:
 - **Hugo** 0.172.0
 - **Dart Sass** 1.109.0 (installed from the official release via mise's `http` backend; Hugo calls `sass --embedded`, so the native build is required)
 - **usage** 7.6.0 (the task scripts are [Usage specs](https://usage.jdx.dev))
+- **Plumber** 0.7.36 ([getplumber.io](https://getplumber.io)) — CI/CD security scanner, installed from GitHub releases via mise's `github` backend
 - **ImageMagick** + **oxipng** (the `images` maintenance task)
 - **Theme**: hugo-theme-stack v4.0.4, vendored in `themes/`
 
@@ -36,6 +37,7 @@ arguments and flags.
 | `mise run serve` | Dev server with live reload (`-p/--port`, `--drafts`, `--bind`, `--no-livereload`) |
 | `mise run build` | Production build into `public/` (`--drafts`, `--base-url`) |
 | `mise run check` | CI-style validation: build + assertions on key outputs |
+| `mise run plumber` | Security scan of the repo's CI/CD config ([Plumber](https://getplumber.io)) |
 | `mise run clean` | Remove `public/`, `resources/` and the Hugo build lock |
 | `mise run new-post "<title>"` | Scaffold a draft post bundle under `content/post/` |
 | `mise run redirects` | Ensure every post keeps its legacy `/post/<slug>/` alias |
