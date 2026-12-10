@@ -55,6 +55,10 @@ The request log tells the same story: sustained 108–153 tok/s across prompts o
 
 ![Strata recent requests: sustained 108-153 tok/s with ~95% VRAM hit rate](strata-chat.png)
 
+A quick look at btop to check CPU and GPU activity, and GPU power draw, right in the middle of a generation run:
+
+![btop on the test bench during generation: CPU busy, GPU near 100%, 23.9 GiB RAM in use](qwen-btop.jpg)
+
 Nothing about this machine is exotic, it is an everyday desktop, not a workstation.
 
 ## Strata for your coding tools
