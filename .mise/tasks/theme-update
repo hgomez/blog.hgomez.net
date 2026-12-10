@@ -1,0 +1,32 @@
+#!/usr/bin/env -S usage bash
+#USAGE flag "--version <tag>" help="Release tag to install (default: latest v4.x)"
+
+# Update the vendored hugo-theme-stack theme (themes/hugo-theme-stack).
+# Downloads the release tarball from GitHub, replaces the theme, and drops
+# the demo/ folder. Review the theme diff and the v4 upgrade guide before
+# committing: https://stack.gohugo.io/categories/installation/top/#upgrading
+
+set -euo pipefail
+
+theme_dir=themes/hugo-theme-stack
+
+if [ -n "${usage_version:-}" ]; then
+  tag=$usage_version
+else
+  tag=$(curl -fsSL "https://api.github.com/repos/CaiJimmy/hugo-theme-stack/releases" \
+    | grep -o '"tag_name": "v4[^"]*"' | head -1 | cut -d'"' -f4)
+  [ -n "$tag" ] || { echo "ERROR: could not resolve the latest v4 release tag" >&2; exit 1; }
+fi
+
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+curl -fsSL "https://github.com/CaiJimmy/hugo-theme-stack/archive/refs/tags/$tag.tar.gz" -o "$tmp/theme.tar.gz"
+tar -xzf "$tmp/theme.tar.gz" -C "$tmp"
+
+rm -rf "$theme_dir"
+mv "$tmp/hugo-theme-stack-$tag" "$theme_dir"
+rm -rf "$theme_dir/demo"
+
+echo "Installed hugo-theme-stack $tag into $theme_dir"
+echo "Next: run 'mise run check' and review 'git diff themes/' before committing."

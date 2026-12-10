@@ -1,5 +1,6 @@
 +++
 title = 'OpenJDK 1.7 for OSX Benchs'
+aliases = [ "/post/20101204-OpenJDK-1.7-for-OSX-Benchs/" ]
 date = 2010-12-04T13:20:23+02:00
 draft = false
 tags = [ 'Benchmarks', 'OpenJDK', 'OSX'  ]

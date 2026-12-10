@@ -1,0 +1,10 @@
+#!/usr/bin/env -S usage bash
+# Remove generated build artifacts (public/, resources/, Hugo build lock).
+#USAGE flag "-q --quiet" help="Suppress output"
+
+set -euo pipefail
+
+rm -rf public resources .hugo_build.lock
+if [ -z "${usage_quiet:-}" ]; then
+  echo "Cleaned public/, resources/ and .hugo_build.lock"
+fi

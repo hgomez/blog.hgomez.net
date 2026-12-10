@@ -1,5 +1,6 @@
 +++
 title = 'Install Linux Mint 22 on a MacPro 2.1'
+aliases = [ "/post/20240910-Install-Mint-22-On-MacPro-2.1/" ]
 date = 2024-09-14T21:10:23+02:00
 draft = false
 tags = [ 'Vintage', 'Mint' ]

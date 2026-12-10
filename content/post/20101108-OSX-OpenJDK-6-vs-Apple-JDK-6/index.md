@@ -1,5 +1,6 @@
 +++
 title = 'OSX - OpenJDK 6 vs Apple JDK 6'
+aliases = [ "/post/20101108-OSX-OpenJDK-6-vs-Apple-JDK-6/" ]
 date = 2010-11-08T13:20:23+02:00
 draft = false
 tags = [ 'OpenJDK', 'OSX' ]

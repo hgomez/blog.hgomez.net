@@ -1,5 +1,6 @@
 +++
 title = 'Iozone and Gnuplot 4.x'
+aliases = [ "/post/20111103-Iozone-and-Gnuplot-4.x/" ]
 date = 2011-11-03T13:20:23+02:00
 draft = false
 tags = [ 'Gnuplot', 'Iozone' ]

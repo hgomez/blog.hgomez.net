@@ -1,5 +1,6 @@
 +++
 title = 'Building Universal Apache Tomcat Native Library on OSX - Updated'
+aliases = [ "/post/20120613-Building-Universal-Apache-Tomcat-Native-Library-on-OSX-Updated/" ]
 date = 2012-06-13T13:20:23+02:00
 draft = false
 tags = [ 'OSX', 'TCNative', 'Tomcat' ]

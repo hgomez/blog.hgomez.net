@@ -1,5 +1,6 @@
 +++
 title = 'CentOS & RHEL and up to date Subversion and Git'
+aliases = [ "/post/20150226-CentOS-and-RHEL-and-up-to-date-Subversion-and-Git/" ]
 date = 2015-02-26T13:20:23+02:00
 draft = false
 tags = [ 'CentOS', 'Git', 'Subversion' ]
@@ -11,7 +12,7 @@ If you’re using CentOS/RHEL 5, 6 or 7, you have noticed bundled subversion and
 
 Of course, you could recompile git from sources, but it’s better to use prebuilt packages.
 
-### Here enter Wandisco ![wandisco](https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/WANdisco_logo.svg/251px-WANdisco_logo.svg.png?20161116231409)
+### Here enter Wandisco ![wandisco](wandisco.svg)
 
 Wandisco provides up to date Subversion RPMs for CentOS 5/6/7 :
 

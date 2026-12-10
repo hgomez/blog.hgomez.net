@@ -1,5 +1,6 @@
 +++
 title = 'Forest Extension Fixes for Mercurial 1.7'
+aliases = [ "/post/20101116-Forest-Extension-Fixes-for-Mercurial-1.7/" ]
 date = 2010-11-16T13:20:23+02:00
 draft = false
 tags = [ 'Mercurial' ]

@@ -1,5 +1,6 @@
 +++
 title = 'Tomcat Maven Plugin and Apache Tomcat Post 6.0.29'
+aliases = [ "/post/20110311-Tomcat-Maven-Plugin-and-Apache-Tomcat-Post-6.0.29/" ]
 date = 2011-03-11T13:20:23+02:00
 draft = false
 tags = [ 'Maven', 'Tomcat' ]
@@ -24,9 +25,7 @@ With [6.0.30](http://tomcat.apache.org/tomcat-6.0-doc/changelog.html), Apache To
 
 As consequence, org.apache.tomcat/jasper-jdt artifact didn’t exist anymore after release 6.0.29.
 
-[caption id=”attachment_742” align=”alignnone” width=”743” caption=”Jasper JDT up to 6.0.29”][![Jasper JDT up to 6.0.29](http://blog.hgomez.net/wp-content/uploads/2011/03/jasper-jdt.png)](http://blog.hgomez.net/wp-content/uploads/2011/03/jasper-jdt.png)[/caption]
-
-For Tomcat Maven Plugin, you should update the [suggested pom](http://mojo.codehaus.org/tomcat-maven-plugin/examples/adjust-embedded-tomcat-version.html) like this :
+For Tomcat Maven Plugin, you should update the [suggested pom](http://mojo.codehaus.org/tomcat-maven-plugin/examples/adjust-embedded-tomcat-version.html) like this :
 
 ```
 <build>

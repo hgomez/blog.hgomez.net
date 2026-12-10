@@ -1,5 +1,6 @@
 +++
 title = 'DevOps Logo - 2nd Try'
+aliases = [ "/post/20120220-DevOps-Logo-2nd-Try/" ]
 date = 2012-02-20T13:20:23+02:00
 draft = false
 tags = [ 'DevOps', 'Logo' ]

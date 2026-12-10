@@ -1,5 +1,6 @@
 +++
 title = 'Mountain Lion and Apxs'
+aliases = [ "/post/20121015-Mountain-Lion-and-Apxs/" ]
 date = 2012-10-15T13:20:23+02:00
 draft = false
 tags = [ 'APXS', 'OSX' ]

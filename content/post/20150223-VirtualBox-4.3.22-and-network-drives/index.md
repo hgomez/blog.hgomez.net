@@ -1,5 +1,6 @@
 +++
 title = 'VirtualBox 4.3.22 and network drives'
+aliases = [ "/post/20150223-VirtualBox-4.3.22-and-network-drives/" ]
 date = 2015-02-23T13:20:23+02:00
 draft = false
 tags = [ 'VirtualBox' ]

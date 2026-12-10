@@ -1,5 +1,6 @@
 +++
 title = 'Unifying Handling of Tomcat and HTTP Error Pages'
+aliases = [ "/post/20101024-Unifying-Handling-of-Tomcat-and-HTTP-Error-Pages/" ]
 date = 2010-10-24T13:20:23+02:00
 draft = false
 tags = [ 'Httpd', 'Tomcat' ]
