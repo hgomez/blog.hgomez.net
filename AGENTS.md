@@ -4,7 +4,7 @@ Guidance for coding agents working in this repository. Humans: see `README.md`.
 
 ## Ground rules
 
-- **mise is the single entrypoint.** Never invoke `hugo`, `sass`, or other tools directly; every operation is a task in `.mise/tasks/` (Usage scripts, each with `--help`). First run: `mise trust && mise install`.
+- **mise is the single entrypoint, locally and in CI.** We take a mise-centric approach for both local development and CI/CD pipelines: never invoke `hugo`, `sass`, or other tools directly; every operation is a task in `.mise/tasks/` (Usage scripts, each with `--help`). First run: `mise trust && mise install`.
 - **Never edit `public/`, `resources/`, or `themes/` by hand.** `public/` is build output; the Stack theme is vendored and updated only via `mise run theme-update`.
 - **Before finishing any change**, run `mise run check` (CI-style validation). For CI/CD config changes, also run `mise run plumber`.
 
@@ -27,7 +27,15 @@ Guidance for coding agents working in this repository. Humans: see `README.md`.
 4. After adding or renaming posts, run `mise run redirects` (idempotent) so every post keeps its `/post/<slug>/` alias. Canonical URLs are `/p/<slug>/` (see `permalinks` in `hugo.yaml`).
 5. Keep `draft = true` until the post is complete, then flip it. Preview with `mise run serve -- --drafts`.
 6. Language: posts are in **English** (site locale is `en-us`).
-7. Before optimizing/shrinking screenshots, keep originals; `mise run images` optimizes in place.
+7. Writing style: never use LLM-sounding phrasing in posts, notably no em-dashes (`—`); use commas or restructure the sentence instead.
+8. Keep the repository light: **try to shrink image sizes with ImageMagick and oxipng** via `mise run images` — JPEGs are stripped and recompressed in place (original kept if the recompression is bigger), PNGs are losslessly optimized with oxipng. Before optimizing, keep the originals (see below); preview with `--dry-run`.
+9. Before optimizing/shrinking screenshots, keep originals; `mise run images` optimizes in place.
+
+## CI/CD & GitHub
+
+- GitHub Actions workflows use **mise** (`jdx/mise-action`) and run the same tasks as locally.
+- **All third-party GitHub Actions must be pinned to a full commit SHA** (never a mutable tag like `@v4`), with the version noted in a comment. Pin with least-privilege `permissions:` per workflow/job, and never echo secrets.
+- The CI/CD config is scanned by **[Plumber](https://getplumber.io)** (`mise run plumber`). Plumber is pinned in `mise.lock` and **must be updated regularly** (keep the pinned version fresh via `mise outdate` / `mise upgrade plumber`).
 
 ## Commits
 
