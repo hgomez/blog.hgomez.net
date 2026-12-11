@@ -36,6 +36,7 @@ Guidance for coding agents working in this repository. Humans: see `README.md`.
 - GitHub Actions workflows use **mise** (`jdx/mise-action`) and run the same tasks as locally.
 - **All third-party GitHub Actions must be pinned to a full commit SHA** (never a mutable tag like `@v4`), with the version noted in a comment. Pin with least-privilege `permissions:` per workflow/job, and never echo secrets.
 - The CI/CD config is scanned by **[Plumber](https://getplumber.io)** (`mise run plumber`). Plumber is pinned in `mise.lock` and **must be updated regularly** (keep the pinned version fresh via `mise outdate` / `mise upgrade plumber`).
+- **All GHA pins must conform and are verified automatically** (`mise run gha-pins`, wired into `mise run check`): every `uses:` is pinned to a full commit SHA whose trailing comment (`# vX.Y.Z`) must resolve to that exact upstream commit — after any version bump, update the SHA and the comment together (Plumber releases often: check its latest tag via `mise outdate` or the GitHub API).
 
 ## Commits
 

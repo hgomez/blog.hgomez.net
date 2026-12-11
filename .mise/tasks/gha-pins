@@ -1,0 +1,92 @@
+#!/usr/bin/env -S usage bash
+# Verify that every GitHub Actions pin conforms: each `uses:` must be pinned
+# to a full commit SHA whose trailing comment (`# vX.Y.Z`) resolves to that
+# exact commit on the upstream repository. Catches stale comments after
+# version bumps (e.g. Plumber, which releases often), mutable tags, and
+# short SHAs.
+#
+# Resolution is done with `git ls-remote` (no auth needed, works locally
+# and in CI): the comment version is looked up as a tag, preferring the
+# peeled `^{}` commit for annotated tags.
+#USAGE arg "[dir]" default=".github/workflows" help="Directory containing the workflow files to check"
+
+set -euo pipefail
+
+dir="${usage_dir:-.github/workflows}"
+fail=0
+checked=0
+
+# Resolve a version (tag) to the commit SHA it points to on owner/repo.
+# Prints the SHA, or nothing if the tag does not exist.
+resolve_tag() {
+  local repo="$1" tag="$2" out
+  # Ask for both the tag ref and its peeled ^{} commit in one round trip.
+  out=$(git ls-remote "https://github.com/${repo}.git" "refs/tags/${tag}" "refs/tags/${tag}^{}" 2>/dev/null || true)
+  # The peeled ^{} line (annotated tag -> commit) wins; otherwise the tag
+  # itself is a lightweight tag pointing directly at a commit.
+  echo "$out" | awk '/\^\{\}$/ {print $1; found=1} END {if (!found && NF) print $1}'
+}
+
+# Load every `uses:` pin once.
+mapfile -t pins < <(grep -hE '^[[:space:]]*(-[[:space:]]+)?(name:.*)?uses:[[:space:]]*' "$dir"/*.yaml "$dir"/*.yml 2>/dev/null \
+  | grep -oE 'uses:[[:space:]]+[^[:space:]#]+[[:space:]]*#[[:space:]]*[^[:space:]]+' || true)
+
+if [ "${#pins[@]}" -eq 0 ]; then
+  echo "FAIL: no pinned action found in $dir (every 'uses:' must be 'owner/repo@<full-sha> # vX.Y.Z')"
+  exit 1
+fi
+
+for pin in "${pins[@]}"; do
+  ref=$(sed -E 's/.*uses:[[:space:]]+([^[:space:]#]+).*/\1/' <<<"$pin")
+  comment=$(sed -E 's/.*#[[:space:]]*//' <<<"$pin")
+  repo="${ref%%@*}"
+  sha="${ref##*@}"
+  checked=$((checked + 1))
+
+  if [[ ! "$sha" =~ ^[0-9a-f]{40}$ ]]; then
+    echo "FAIL: $repo pinned to '$sha' (not a full 40-char commit SHA)"
+    fail=1
+    continue
+  fi
+  if [[ ! "$comment" =~ ^v[0-9]+(\.[0-9]+)*([-.][0-9A-Za-z.-]+)?$ ]]; then
+    echo "FAIL: $repo pin comment '$comment' is not a version tag (expected '# vX.Y.Z')"
+    fail=1
+    continue
+  fi
+
+  resolved=$(resolve_tag "$repo" "$comment")
+  if [ -z "$resolved" ]; then
+    echo "FAIL: $repo tag '$comment' not found upstream"
+    fail=1
+  elif [ "$resolved" != "$sha" ]; then
+    echo "FAIL: $repo comment says '$comment' but that tag points to ${resolved:0:12}... (pinned: ${sha:0:12}...)"
+    fail=1
+  else
+    echo "OK: $repo@$comment -> ${sha:0:12}..."
+  fi
+done
+
+# Consistency: any `version:` input of a step must match the version in the
+# `uses:` comment of the same step (e.g. getplumber/plumber's `version:`).
+while IFS=$'\t' read -r use_comment version_input; do
+  if [ "$use_comment" != "$version_input" ]; then
+    echo "FAIL: step 'version:' input ($version_input) does not match its action pin comment ($use_comment)"
+    fail=1
+  fi
+done < <(awk '
+  /^[[:space:]]*-?[[:space:]]*uses:/ {
+    if (match($0, /#[[:space:]]*v[^[:space:]]+/)) { use=substr($0, RSTART+1); gsub(/^[[:space:]]+/, "", use) }
+    else use=""
+    in_step=1; next
+  }
+  in_step && /^[[:space:]]+version:[[:space:]]*v/ {
+    gsub(/^[[:space:]]*version:[[:space:]]*/, ""); gsub(/[[:space:]]+$/, "")
+    if (use != "") printf "%s\t%s\n", use, $0
+  }
+  /^[[:space:]]*-[[:space:]]+name:/ { in_step=0 }
+' "$dir"/*.yaml "$dir"/*.yml 2>/dev/null)
+
+if [ "$fail" -eq 0 ]; then
+  echo "OK: $checked action pin(s) verified against their upstream tags."
+fi
+exit "$fail"

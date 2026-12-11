@@ -12,6 +12,12 @@ args=(--gc --minify)
 log=$(mktemp)
 fail=0
 
+# Verify GitHub Actions pins (SHA <-> version comment conformity).
+if ! .mise/tasks/gha-pins; then
+  echo "FAIL: GitHub Actions pins check failed (run 'mise run gha-pins' for details)"
+  fail=1
+fi
+
 hugo "${args[@]}" 2>&1 | tee "$log"
 build_status=${PIPESTATUS[0]}
 
