@@ -28,5 +28,8 @@ rm -rf "$theme_dir"
 mv "$tmp/hugo-theme-stack-$tag" "$theme_dir"
 rm -rf "$theme_dir/demo"
 
+# Record the installed version (read by the 'readme-versions' check).
+printf '%s\n' "$tag" > THEME_VERSION
+
 echo "Installed hugo-theme-stack $tag into $theme_dir"
 echo "Next: run 'mise run check' and review 'git diff themes/' before committing."

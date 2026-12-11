@@ -1,0 +1,64 @@
+#!/usr/bin/env -S usage bash
+# Verify that the versions documented in README.md match the versions
+# actually pinned in mise.toml (tools) and THEME_VERSION (vendored theme).
+# Catches stale docs after a dependency bump (e.g. Plumber, which releases
+# often).
+#USAGE arg "[readme]" default="README.md" help="Markdown file to check"
+
+set -euo pipefail
+
+readme="${usage_readme:-README.md}"
+
+fail=0
+
+# Read a simple `key = "value"` assignment from mise.toml (top-level [tools]).
+mise_val() {
+  sed -nE "s/^[[:space:]]*\"?${1//\//\\/}\"?[[:space:]]*=[[:space:]]*\"([^\"]+)\".*/\1/p" mise.toml | head -1
+}
+
+# Read `version` from the [tools."http:dart-sass"] section.
+mise_dart_sass() {
+  sed -n '/^\[tools\."http:dart-sass"\]/,/^\[/p' mise.toml \
+    | sed -nE 's/^[[:space:]]*version[[:space:]]*=[[:space:]]*"([^"]+)".*/\1/p' | head -1
+}
+
+# Compare the version mentioned next to a bold tool name in the README with
+# the expected one. The README pattern is '**<name>** <version>' (the match
+# is anchored at the start of the line to avoid picking up loose mentions).
+check_version() {
+  local name="$1" expected="$2" found
+  found=$(grep -m1 -oE "^[[:space:]]*-?[[:space:]]*\*\*${name}\*\* [0-9][^ ,)]*" "$readme" \
+    | grep -oE '[0-9][^ ,)]*$' || true)
+  if [ -z "$found" ]; then
+    echo "FAIL: no version documented for $name in $readme (expected $expected)"
+    fail=1
+  elif [ "$found" != "$expected" ]; then
+    echo "FAIL: $name documented as $found in $readme, but mise.toml pins $expected"
+    fail=1
+  else
+    echo "OK: $name $found"
+  fi
+}
+
+check_version "Hugo" "$(mise_val hugo)"
+check_version "Dart Sass" "$(mise_dart_sass)"
+check_version "usage" "$(mise_val usage)"
+check_version "Plumber" "$(mise_val github:getplumber/plumber)"
+
+# Vendored theme version (recorded by 'mise run theme-update').
+expected_theme=$(head -1 THEME_VERSION | tr -d '[:space:]')
+found_theme=$(grep -m1 -oE 'hugo-theme-stack v[0-9]+\.[0-9]+\.[0-9]+' "$readme" | grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+' || true)
+if [ -z "$found_theme" ]; then
+  echo "FAIL: no hugo-theme-stack version documented in $readme (expected $expected_theme, see THEME_VERSION)"
+  fail=1
+elif [ "$found_theme" != "$expected_theme" ]; then
+  echo "FAIL: hugo-theme-stack documented as $found_theme in $readme, but THEME_VERSION says $expected_theme"
+  fail=1
+else
+  echo "OK: hugo-theme-stack $found_theme"
+fi
+
+if [ "$fail" -eq 0 ]; then
+  echo "OK: documented versions match the pinned ones."
+fi
+exit "$fail"

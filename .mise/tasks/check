@@ -18,6 +18,12 @@ if ! .mise/tasks/gha-pins; then
   fail=1
 fi
 
+# Verify README-documented versions match the pinned ones.
+if ! .mise/tasks/readme-versions; then
+  echo "FAIL: README version check failed (run 'mise run readme-versions' for details)"
+  fail=1
+fi
+
 hugo "${args[@]}" 2>&1 | tee "$log"
 build_status=${PIPESTATUS[0]}
 
