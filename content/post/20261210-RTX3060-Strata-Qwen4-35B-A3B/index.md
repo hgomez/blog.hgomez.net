@@ -32,7 +32,9 @@ With an RTX 3060 (12 GB), there were two options.
 
 * The "Balanced" mode offered better stability, even over long sessions, but at a speed of 25–35 tokens/s, a bit slow for standard, day-to-day use.
 
-* The "GSQ-RCO-IQ3_XXS" version, introduced with Strata 0.2.29, addresses these issues, offering a better balance of stability, accuracy, and speed, 120 token/s average
+## GSQ-RCO-IQ3_XXS: the quantification that changes everything
+
+The "GSQ-RCO-IQ3_XXS" version, introduced with Strata 0.2.29, addresses these issues, offering a better balance of stability, accuracy, and speed, 120 token/s average with peak up to 160 token/s.
 
 ### Why using GSQ-RCO-IQ3_XXS?
 
