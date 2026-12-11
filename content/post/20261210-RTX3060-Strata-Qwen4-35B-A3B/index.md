@@ -26,8 +26,21 @@ Strata ships the model in three packs depending on your GPU:
 | **Strata Balanced** | 22.64 GB | 24 GiB graphics card |
 | **Strata Ultra** | 28.08 GB | 32 GiB graphics card |
 
-With an RTX 3060 (12 GB), the "Compact" version was the one to use until just a few days ago. I opted for the recent GSQ-RCO-IQ3_XXS quantization of the Qwen4-35B-A3B model, paired with the new version of Strata (0.2.29); it fits perfectly within the limits of this setup and has made all the difference.
+With an RTX 3060 (12 GB), there were two options.
 
+* The "Compact" model was quite fast-around 50 tokens/s and fit within the VRAM, but it would start to lose coherence during a session, long before reaching 60% of its 128k context window.
+
+* The "Balanced" mode offered better stability, even over long sessions, but at a speed of 25–35 tokens/s, a bit slow for standard, day-to-day use.
+
+* The "GSQ-RCO-IQ3_XXS" version, introduced with Strata 0.2.29, addresses these issues, offering a better balance of stability, accuracy, and speed, 120 token/s average
+
+### Why using GSQ-RCO-IQ3_XXS?
+
+When it comes to coding and reasoning, the performance gap is minimal. 
+
+The GSQ-RCO method, developed by ISTA-DASLab, preserves critical layers (such as attention mechanisms, MoE routers, and the output head) in high precision (4 to 8 bits), while applying heavy compression only to the least sensitive "expert" components. In coding benchmarks (like LiveCodeBench), the IQ3_XXS variant achieves 99.6% of the original model's score.
+
+In short: for an RTX 3060 (12 GB), the GSQ-RCO IQ3_XXS, especially when combined with the fixes in version 0.2.29 and DFlash2, is clearly the best choice. You retain ~99% of the "intelligence" found in the Balanced mode, while running 3 to 4 times faster.
 
 ## Installation
 
