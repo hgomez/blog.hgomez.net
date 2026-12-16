@@ -61,8 +61,6 @@ Running Qwen4-35B-A3B (GSQ-RCO-IQ3_XXS) on Strata engine 0.1.79 (CUDA 13) with a
 * **HugePages (`vm.nr_hugepages`):** if the engine logs `MAP_HUGETLB unavailable` for the ~11 GiB host expert arena, pre-allocating static 2 MiB HugePages (`vm.nr_hugepages=5800` via sysctl) avoids page-table translation overhead when streaming the remaining 2%–4% non-resident experts over PCIe.
 * **VRAM reserve (`--vram-reserve-mib`):** lowering the default 2048 MiB reserve to 1024 MiB on a dedicated GPU frees ~1 GiB of VRAM, allowing Strata to cache roughly 900 additional MoE experts on-device.
 
-Trust does not preclude verification; one should not hesitate to use frontier models to check one’s local configuration and explore avenues for optimization.
-
 ## To conclude
 
 Trust does not preclude verification; one should not hesitate to use frontier models to check one’s local configuration and explore avenues for optimization.
