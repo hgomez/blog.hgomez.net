@@ -10,7 +10,7 @@ image = 'strata-logs-20261216.png'
 
 Strata [0.2.32](https://github.com/Niko1221/Strata/releases/tag/v0.2.32) was released a few hours ago, and I wanted to verify the performance figures that were announced. This follows [my last post](/p/RTX3060-Strata-Qwen4-35B-A3B/), where I measured around 120 tokens per second on an RTX 3060 with the GSQ-RCO-IQ3_XXS quantization.
 
-I did not observe the claimed gains, so I used Gemini to check whether MTP was actually enabled and to subsequently verify whether the performance improvements were real.
+I did not observe the advertised gains; suspecting an issue with MTP, I used Gemini to verify whether MTP was indeed enabled, and then to confirm whether the performance improvements were real.
 
 ## Verifying MTP (Multi-Token Prediction) in Strata
 
@@ -60,6 +60,21 @@ Running Qwen4-35B-A3B (GSQ-RCO-IQ3_XXS) on Strata engine 0.1.79 (CUDA 13) with a
 
 * **HugePages (`vm.nr_hugepages`):** if the engine logs `MAP_HUGETLB unavailable` for the ~11 GiB host expert arena, pre-allocating static 2 MiB HugePages (`vm.nr_hugepages=5800` via sysctl) avoids page-table translation overhead when streaming the remaining 2%–4% non-resident experts over PCIe.
 * **VRAM reserve (`--vram-reserve-mib`):** lowering the default 2048 MiB reserve to 1024 MiB on a dedicated GPU frees ~1 GiB of VRAM, allowing Strata to cache roughly 900 additional MoE experts on-device.
+
+## Gemini confirmed my intuitions
+
+Gemini has confirmed that I am not reaching the figures announced in the release notes.
+
+At 113 to 134.4 tok/s, you are below the 166 tok/s figure mentioned on the v0.2.32 release page.
+
+That gap comes down to test conditions and hardware constraints rather than a broken setup:
+
+* Long context (~26k to 27k tokens): Your throughput trends down slightly as context and KV streaming grow (134.4 tok/s at 26,300 tokens down to 113.1 tok/s at 27,154 tokens). A peak figure like 166 tok/s typically reflects a short context window with minimal KV cache overhead and a highly predictable sequence.
+
+* RTX 3060 (12 GB) memory and bandwidth budget: With 16,384 resident KV cells (int8), vision enabled, and 4,519 out of 10,240 experts cached in VRAM, 2.0% to 4.4% of expert lookups still stream over PCIe, alongside ~1.1 to 1.4 GiB of KV blocks read from system RAM. Sustaining 113–134 tok/s past 26k context on a 35B MoE model on a 12 GB consumer card is already strong.
+
+* Varying MTP acceptance rates: Your first request hits 94.8% MTP acceptance (134.4 tok/s), while the later ones sit between 72.1% and 81.8% (113.1 to 123.7 tok/s). Reaching maximum speed requires high acceptance across the whole generation on a short prompt.
+
 
 ## To conclude
 
