@@ -82,3 +82,20 @@ Trust does not preclude verification; one should not hesitate to use frontier mo
 
 It is quite amusing to note that cloud-based LLMs are still very eager to offer advice on solutions that could, in the long run, replace them.
 
+## Quick Glossary
+
+* MTP (Multi-Token Prediction): A speculative decoding method where a small draft layer (mtp-rt-blk40) predicts up to 3 upcoming tokens at once (--spec 3), allowing the main model to verify them in a single pass.
+
+* Drafts Accepted (91 of 96): How many predicted candidate tokens the main model kept out of the total proposed by the drafter. Higher acceptance directly increases tok/s.
+
+* Suffix Drafts: A lightweight fallback mechanism that predicts tokens by matching repeated sequences from the recent prompt text rather than using neural weights.
+
+* Quantization (IQ3_XXS, Q4_K, int8): Low-bit weight and cache compression formats that shrink memory footprint and bandwidth usage so a 35B model and its KV cache fit on a 12 GB GPU.
+
+* Expert Cache Hit Rate: In a Mixture-of-Experts (MoE) model, the percentage of activated expert lookups already stored in fast GPU VRAM rather than streamed over PCIe from system RAM.
+
+* KV Streaming: Keeping a hot window of Key-Value attention cells (16384) in VRAM while reading overflow blocks from host RAM as context grows past 26k tokens.
+
+* Checkpoint Pool: Saved prompt states that let Strata reuse previously processed context tokens (reused) in milliseconds instead of recomputing them on each turn.
+
+
