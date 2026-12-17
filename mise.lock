@@ -139,37 +139,37 @@ url_api = "https://api.github.com/repos/getplumber/plumber/releases/assets/88453
 provenance = "github-attestations"
 
 [[tools."http:dart-sass"]]
-version = "1.109.0"
+version = "2.1.0"
 backend = "http:dart-sass"
-specifiers = ["1.109.0"]
+specifiers = ["2.1.0"]
 
 [tools."http:dart-sass"."platforms.linux-arm64"]
-checksum = "sha256:be80b70da23755f7cdacd5bbe9f329f43f7cffa9783196ac537d90f19bda8ba0"
-url = "https://github.com/sass/dart-sass/releases/download/1.109.0/dart-sass-1.109.0-linux-arm64.tar.gz"
+checksum = "sha256:f64c8bdc38f6265c7934cd418f190451e034b650a2f5b464c2e25bd7dd212d79"
+url = "https://github.com/sass/dart-sass/releases/download/2.1.0/dart-sass-2.1.0-linux-arm64.tar.gz"
 
 [tools."http:dart-sass"."platforms.linux-arm64-musl"]
-checksum = "sha256:be80b70da23755f7cdacd5bbe9f329f43f7cffa9783196ac537d90f19bda8ba0"
-url = "https://github.com/sass/dart-sass/releases/download/1.109.0/dart-sass-1.109.0-linux-arm64.tar.gz"
+checksum = "sha256:f64c8bdc38f6265c7934cd418f190451e034b650a2f5b464c2e25bd7dd212d79"
+url = "https://github.com/sass/dart-sass/releases/download/2.1.0/dart-sass-2.1.0-linux-arm64.tar.gz"
 
 [tools."http:dart-sass"."platforms.linux-x64"]
-checksum = "sha256:0dfa237edc701f59aaaf2799a649ae7cf8f216b05b15fd52dc980fd2ab2910e8"
-url = "https://github.com/sass/dart-sass/releases/download/1.109.0/dart-sass-1.109.0-linux-x64.tar.gz"
+checksum = "sha256:cafcf7b4688f452f5ac8ad0252bea53d611f8048eccb9e2c7a46249493192dd0"
+url = "https://github.com/sass/dart-sass/releases/download/2.1.0/dart-sass-2.1.0-linux-x64.tar.gz"
 
 [tools."http:dart-sass"."platforms.linux-x64-musl"]
-checksum = "sha256:0dfa237edc701f59aaaf2799a649ae7cf8f216b05b15fd52dc980fd2ab2910e8"
-url = "https://github.com/sass/dart-sass/releases/download/1.109.0/dart-sass-1.109.0-linux-x64.tar.gz"
+checksum = "sha256:cafcf7b4688f452f5ac8ad0252bea53d611f8048eccb9e2c7a46249493192dd0"
+url = "https://github.com/sass/dart-sass/releases/download/2.1.0/dart-sass-2.1.0-linux-x64.tar.gz"
 
 [tools."http:dart-sass"."platforms.macos-arm64"]
-checksum = "sha256:d9bb2cf63cda4940eb0dd7c716957aa164cb600f5fb0373c0d7ca44baaa53aeb"
-url = "https://github.com/sass/dart-sass/releases/download/1.109.0/dart-sass-1.109.0-macos-arm64.tar.gz"
+checksum = "sha256:c636faa43d74b68fed6dd6d3a7359ce07c761c9040f2f97a91f6c0b1ff383ce4"
+url = "https://github.com/sass/dart-sass/releases/download/2.1.0/dart-sass-2.1.0-macos-arm64.tar.gz"
 
 [tools."http:dart-sass"."platforms.macos-x64"]
-checksum = "sha256:9114afd8d324d69ec7243d60fd065c9411de25252bb2d9e0b6891ce57ad94b5e"
-url = "https://github.com/sass/dart-sass/releases/download/1.109.0/dart-sass-1.109.0-macos-x64.tar.gz"
+checksum = "sha256:52743aff37fa4027a56dc6c14be47a467906f161514d5da86378df8e5d3853f4"
+url = "https://github.com/sass/dart-sass/releases/download/2.1.0/dart-sass-2.1.0-macos-x64.tar.gz"
 
 [tools."http:dart-sass"."platforms.windows-x64"]
-checksum = "sha256:89f551500d8c5a030c75d5dd4cc542eb188d6df2b1e2cae8f0df929877941a2e"
-url = "https://github.com/sass/dart-sass/releases/download/1.109.0/dart-sass-1.109.0-windows-x64.zip"
+checksum = "sha256:2a663ea460f7d2458b979a1bb8892037cacff68171631d12ede6ab771678c40a"
+url = "https://github.com/sass/dart-sass/releases/download/2.1.0/dart-sass-2.1.0-windows-x64.zip"
 
 [[tools.hugo]]
 version = "0.172.3"

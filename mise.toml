@@ -22,7 +22,7 @@ usage = "7.6.0"
 # Dart Sass has no aqua/registry package with glibc-compatible binaries,
 # so it is installed from the official GitHub release via the http backend.
 [tools."http:dart-sass"]
-version = "1.109.0"
+version = "2.1.0"
 url = "https://github.com/sass/dart-sass/releases/download/{{ version }}/dart-sass-{{ version }}-{{ os() }}-{{ arch() }}.tar.gz"
 bin_path = "dart-sass"
 
