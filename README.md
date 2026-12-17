@@ -10,7 +10,7 @@ Everything is pinned in [`mise.toml`](mise.toml) (with checksums in
 [`mise.lock`](mise.lock)) — mise is the single entrypoint
 for both humans and agents:
 
-- **Hugo** 0.172.0
+- **Hugo** 0.172.3
 - **Dart Sass** 1.109.0 (installed from the official release via mise's `http` backend; Hugo calls `sass --embedded`, so the native build is required)
 - **usage** 7.6.0 (the task scripts are [Usage specs](https://usage.jdx.dev))
 - **Plumber** 0.7.38 ([getplumber.io](https://getplumber.io)) — CI/CD security scanner, installed from GitHub releases via mise's `github` backend

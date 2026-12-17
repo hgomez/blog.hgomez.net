@@ -11,12 +11,12 @@
 # for its arguments and flags.
 
 [tools]
-hugo = "0.172.0"
+hugo = "0.172.3"
 usage = "7.6.0"
 # Plumber (getplumber.io): CI/CD security posture scanner for GitHub Actions.
 "github:getplumber/plumber" = "0.7.38"
 # Image optimization tools (used by the `images` task).
-"aqua:imagemagick" = "7.1.2-37"
+"aqua:imagemagick" = "7.1.2-38"
 "aqua:oxipng" = "10.2.1"
 
 # Dart Sass has no aqua/registry package with glibc-compatible binaries,
