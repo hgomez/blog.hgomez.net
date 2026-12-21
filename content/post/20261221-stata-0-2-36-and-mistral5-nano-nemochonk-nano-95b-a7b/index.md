@@ -69,3 +69,9 @@ The test was simple: ask NemoChonk-Nano to analyze the [BuzzTUI](https://github.
 ![Strata serving the NemoChonk-Nano Compact pack during the BuzzTUI analysis on the RTX 3060](stata-nemochonk-run.png)
 
 The analysis came out clear and relevant: it covers the architecture, the checks performed, and the project state accurately. On my side, however, the run was tight on both fronts. Generation stayed under 30 tokens per second with the Compact pack, well below the 45 tok/s the release notes advertise for this card, and the CPU-side memory consumption was extremely high: only 3.5 GB remained out of the 32 GB of system RAM. That speed and that footprint are a brake on immediate use. I hope other quantizations will give the model back its speed on the RTX 3060.
+
+## Follow-up: pairing a fast model with a deep one
+
+The story did not stop at the analysis. I then asked GLM 5.3 Flash to analyze the BuzzTUI project itself and fix the weak points it found, which produced [PR #9](https://github.com/hgomez/BuzzTUI/pull/9). Next, I asked it to study the NemoChonk analysis written above: it surfaced things its own review had missed, and then addressed them in [PR #10](https://github.com/hgomez/BuzzTUI/pull/10).
+
+This suggests an interesting usage pattern: let a fast local model like Qwen4 handle the quick work, and use NemoChonk for the slower but deeper analysis passes, then cross-check one against the other. The combination caught issues that either model alone would have left on the table.
