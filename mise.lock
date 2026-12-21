@@ -92,50 +92,50 @@ url = "https://github.com/oxipng/oxipng/releases/download/v10.2.1/oxipng-10.2.1-
 url_api = "https://api.github.com/repos/oxipng/oxipng/releases/assets/541679560"
 
 [[tools."github:getplumber/plumber"]]
-version = "0.7.38"
+version = "0.7.39"
 backend = "github:getplumber/plumber"
-specifiers = ["0.7.38"]
+specifiers = ["0.7.39"]
 
 [tools."github:getplumber/plumber"."platforms.linux-arm64"]
-checksum = "sha256:cf0246a0f34f6160ac530f1bc39b1e77883b0adc89806edabff0b9d19e63db3d"
-url = "https://github.com/getplumber/plumber/releases/download/v0.7.38/plumber-linux-arm64"
-url_api = "https://api.github.com/repos/getplumber/plumber/releases/assets/884530297"
+checksum = "sha256:072f4ffa2d3d32d6629d65c299db44c597a3758d571fd37856cb69eb34f288de"
+url = "https://github.com/getplumber/plumber/releases/download/v0.7.39/plumber-linux-arm64"
+url_api = "https://api.github.com/repos/getplumber/plumber/releases/assets/902344963"
 provenance = "github-attestations"
 
 [tools."github:getplumber/plumber"."platforms.linux-arm64-musl"]
-checksum = "sha256:cf0246a0f34f6160ac530f1bc39b1e77883b0adc89806edabff0b9d19e63db3d"
-url = "https://github.com/getplumber/plumber/releases/download/v0.7.38/plumber-linux-arm64"
-url_api = "https://api.github.com/repos/getplumber/plumber/releases/assets/884530297"
+checksum = "sha256:072f4ffa2d3d32d6629d65c299db44c597a3758d571fd37856cb69eb34f288de"
+url = "https://github.com/getplumber/plumber/releases/download/v0.7.39/plumber-linux-arm64"
+url_api = "https://api.github.com/repos/getplumber/plumber/releases/assets/902344963"
 provenance = "github-attestations"
 
 [tools."github:getplumber/plumber"."platforms.linux-x64"]
-checksum = "sha256:60f597a2254cb33ddd8e68539cd92dba6507ebdbd4c9352547cc07bd9ca463d4"
-url = "https://github.com/getplumber/plumber/releases/download/v0.7.38/plumber-linux-amd64"
-url_api = "https://api.github.com/repos/getplumber/plumber/releases/assets/884530286"
+checksum = "sha256:7e9f3fb216b18ba4b5b7baef8a751c95ec651d867820873907c17b52700ff375"
+url = "https://github.com/getplumber/plumber/releases/download/v0.7.39/plumber-linux-amd64"
+url_api = "https://api.github.com/repos/getplumber/plumber/releases/assets/902344955"
 provenance = "github-attestations"
 
 [tools."github:getplumber/plumber"."platforms.linux-x64-musl"]
-checksum = "sha256:60f597a2254cb33ddd8e68539cd92dba6507ebdbd4c9352547cc07bd9ca463d4"
-url = "https://github.com/getplumber/plumber/releases/download/v0.7.38/plumber-linux-amd64"
-url_api = "https://api.github.com/repos/getplumber/plumber/releases/assets/884530286"
+checksum = "sha256:7e9f3fb216b18ba4b5b7baef8a751c95ec651d867820873907c17b52700ff375"
+url = "https://github.com/getplumber/plumber/releases/download/v0.7.39/plumber-linux-amd64"
+url_api = "https://api.github.com/repos/getplumber/plumber/releases/assets/902344955"
 provenance = "github-attestations"
 
 [tools."github:getplumber/plumber"."platforms.macos-arm64"]
-checksum = "sha256:11ec5f2002b287ba094ed9a212fbf774dd927536cba2dcaeafc30ec8d46f9bd6"
-url = "https://github.com/getplumber/plumber/releases/download/v0.7.38/plumber-darwin-arm64"
-url_api = "https://api.github.com/repos/getplumber/plumber/releases/assets/884530285"
+checksum = "sha256:e053113b373f469a9b49c435d41de41070901900dd51cf6a02ae68898d89f56c"
+url = "https://github.com/getplumber/plumber/releases/download/v0.7.39/plumber-darwin-arm64"
+url_api = "https://api.github.com/repos/getplumber/plumber/releases/assets/902344958"
 provenance = "github-attestations"
 
 [tools."github:getplumber/plumber"."platforms.macos-x64"]
-checksum = "sha256:306160d5aa707189543aa176f5f582ba929ea1e13faa4e8035c0fee9ae4cda2d"
-url = "https://github.com/getplumber/plumber/releases/download/v0.7.38/plumber-darwin-amd64"
-url_api = "https://api.github.com/repos/getplumber/plumber/releases/assets/884530289"
+checksum = "sha256:b7931dd7987dfee77abcd4082811e867559cff5a60d75eb6d753a6e56ca9a5c9"
+url = "https://github.com/getplumber/plumber/releases/download/v0.7.39/plumber-darwin-amd64"
+url_api = "https://api.github.com/repos/getplumber/plumber/releases/assets/902344956"
 provenance = "github-attestations"
 
 [tools."github:getplumber/plumber"."platforms.windows-x64"]
-checksum = "sha256:a88fb20b9c273b2ed6003dca6098604313a69992d7556f532e2ade339f943989"
-url = "https://github.com/getplumber/plumber/releases/download/v0.7.38/plumber-windows-amd64.exe"
-url_api = "https://api.github.com/repos/getplumber/plumber/releases/assets/884530296"
+checksum = "sha256:d51f1be1ce752cc1937bb9d1abde3e36437f12e13815e7f63433acfc138a1029"
+url = "https://github.com/getplumber/plumber/releases/download/v0.7.39/plumber-windows-amd64.exe"
+url_api = "https://api.github.com/repos/getplumber/plumber/releases/assets/902344959"
 provenance = "github-attestations"
 
 [[tools."http:dart-sass"]]
@@ -152,7 +152,7 @@ checksum = "sha256:f64c8bdc38f6265c7934cd418f190451e034b650a2f5b464c2e25bd7dd212
 url = "https://github.com/sass/dart-sass/releases/download/2.1.0/dart-sass-2.1.0-linux-arm64.tar.gz"
 
 [tools."http:dart-sass"."platforms.linux-x64"]
-checksum = "sha256:cafcf7b4688f452f5ac8ad0252bea53d611f8048eccb9e2c7a46249493192dd0"
+checksum = "blake3:42a05f63c86e1ddb48da116cdea2f902d42e644162b76f2e97b4da875c032c04"
 url = "https://github.com/sass/dart-sass/releases/download/2.1.0/dart-sass-2.1.0-linux-x64.tar.gz"
 
 [tools."http:dart-sass"."platforms.linux-x64-musl"]
