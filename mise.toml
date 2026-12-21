@@ -11,7 +11,7 @@
 # for its arguments and flags.
 
 [tools]
-hugo = "0.172.3"
+hugo = "0.172.4"
 usage = "7.6.0"
 # Plumber (getplumber.io): CI/CD security posture scanner for GitHub Actions.
 "github:getplumber/plumber" = "0.7.39"
