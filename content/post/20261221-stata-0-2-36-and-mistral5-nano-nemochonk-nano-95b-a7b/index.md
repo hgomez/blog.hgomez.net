@@ -68,4 +68,4 @@ The test was simple: ask NemoChonk-Nano to analyze the [BuzzTUI](https://github.
 
 ![Strata serving the NemoChonk-Nano Compact pack during the BuzzTUI analysis on the RTX 3060](stata-nemochonk-run.png)
 
-The analysis came out clear and relevant: it covers the architecture, the checks performed, and the project state accurately. On my side, however, generation stayed under 30 tokens per second with the Compact pack, well below the 45 tok/s the release notes advertise for this card. That speed is a brake on immediate use. I hope other quantizations will give the model back its speed on the RTX 3060.
+The analysis came out clear and relevant: it covers the architecture, the checks performed, and the project state accurately. On my side, however, the run was tight on both fronts. Generation stayed under 30 tokens per second with the Compact pack, well below the 45 tok/s the release notes advertise for this card, and the CPU-side memory consumption was extremely high: only 3.5 GB remained out of the 32 GB of system RAM. That speed and that footprint are a brake on immediate use. I hope other quantizations will give the model back its speed on the RTX 3060.
