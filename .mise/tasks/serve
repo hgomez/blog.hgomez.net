@@ -7,7 +7,7 @@
 set -euo pipefail
 
 args=(server)
-[ -n "${usage_drafts:-}" ] && args+=(--drafts)
+[ -n "${usage_drafts:-}" ] && args+=(--buildDrafts)
 [ -n "${usage_bind:-}" ] && args+=(--bind "$usage_bind")
 [ -n "${usage_no_livereload:-}" ] && args+=(--disableLiveReload)
 

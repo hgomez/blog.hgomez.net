@@ -7,7 +7,7 @@
 set -uo pipefail
 
 args=(--gc --minify)
-[ -n "${usage_drafts:-}" ] && args+=(--drafts)
+[ -n "${usage_drafts:-}" ] && args+=(--buildDrafts)
 
 log=$(mktemp)
 fail=0
