@@ -3,45 +3,45 @@
 lockfile_version = 5
 
 [[tools."aqua:imagemagick"]]
-version = "7.1.2-38"
+version = "7.1.2-39"
 backend = "aqua:imagemagick"
-specifiers = ["7.1.2-38"]
+specifiers = ["7.1.2-39"]
 unsupported_platforms = ["macos-x64"]
 
 [tools."aqua:imagemagick"."platforms.linux-arm64"]
-checksum = "sha256:e5980600cd7758d06db659faa3072cd1304fec102e8f1325b2bf355ec471e57e"
-url = "https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-38/ImageMagick-7.1.2-38-portable-Q16-HDRI-linux-arm64.tar.xz"
-url_api = "https://api.github.com/repos/ImageMagick/ImageMagick/releases/assets/875963961"
+checksum = "sha256:871d7937fd7741c75ccec700079cdfb22a88d3e5b2db5fa2e68f9a582f475119"
+url = "https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-39/ImageMagick-7.1.2-39-portable-Q16-HDRI-linux-arm64.tar.xz"
+url_api = "https://api.github.com/repos/ImageMagick/ImageMagick/releases/assets/942668373"
 provenance = "github-attestations"
 
 [tools."aqua:imagemagick"."platforms.linux-arm64-musl"]
-checksum = "sha256:e5980600cd7758d06db659faa3072cd1304fec102e8f1325b2bf355ec471e57e"
-url = "https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-38/ImageMagick-7.1.2-38-portable-Q16-HDRI-linux-arm64.tar.xz"
-url_api = "https://api.github.com/repos/ImageMagick/ImageMagick/releases/assets/875963961"
+checksum = "sha256:871d7937fd7741c75ccec700079cdfb22a88d3e5b2db5fa2e68f9a582f475119"
+url = "https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-39/ImageMagick-7.1.2-39-portable-Q16-HDRI-linux-arm64.tar.xz"
+url_api = "https://api.github.com/repos/ImageMagick/ImageMagick/releases/assets/942668373"
 provenance = "github-attestations"
 
 [tools."aqua:imagemagick"."platforms.linux-x64"]
-checksum = "sha256:a9be9e5cffddb10d037efa72929cc2f165d01d40efceb783855493eff307ebcd"
-url = "https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-38/ImageMagick-7.1.2-38-portable-Q16-HDRI-linux-x64.tar.xz"
-url_api = "https://api.github.com/repos/ImageMagick/ImageMagick/releases/assets/875964027"
+checksum = "sha256:4fd22d684da51434fa0933cc1efdacd6304395723eb51c2521a867476e50d97e"
+url = "https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-39/ImageMagick-7.1.2-39-portable-Q16-HDRI-linux-x64.tar.xz"
+url_api = "https://api.github.com/repos/ImageMagick/ImageMagick/releases/assets/942668489"
 provenance = "github-attestations"
 
 [tools."aqua:imagemagick"."platforms.linux-x64-musl"]
-checksum = "sha256:a9be9e5cffddb10d037efa72929cc2f165d01d40efceb783855493eff307ebcd"
-url = "https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-38/ImageMagick-7.1.2-38-portable-Q16-HDRI-linux-x64.tar.xz"
-url_api = "https://api.github.com/repos/ImageMagick/ImageMagick/releases/assets/875964027"
+checksum = "sha256:4fd22d684da51434fa0933cc1efdacd6304395723eb51c2521a867476e50d97e"
+url = "https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-39/ImageMagick-7.1.2-39-portable-Q16-HDRI-linux-x64.tar.xz"
+url_api = "https://api.github.com/repos/ImageMagick/ImageMagick/releases/assets/942668489"
 provenance = "github-attestations"
 
 [tools."aqua:imagemagick"."platforms.macos-arm64"]
-checksum = "sha256:e7bcde9fc52c46c9e18880a0ce57b00d5970b54ad5190d2725fcab338b7038b5"
-url = "https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-38/ImageMagick-7.1.2-38-portable-Q16-HDRI-macos-arm64.tar.xz"
-url_api = "https://api.github.com/repos/ImageMagick/ImageMagick/releases/assets/875964030"
+checksum = "sha256:b5d011dbcde9e60d087e384bfe6b2bce37d8a65740739348eff4fafd0298f2ba"
+url = "https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-39/ImageMagick-7.1.2-39-portable-Q16-HDRI-macos-arm64.tar.xz"
+url_api = "https://api.github.com/repos/ImageMagick/ImageMagick/releases/assets/942668513"
 provenance = "github-attestations"
 
 [tools."aqua:imagemagick"."platforms.windows-x64"]
-checksum = "sha256:709ceb8d7284812a6f0cf9ab233467271a8e5ed8915cb5383afe91e4fd1da320"
-url = "https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-38/ImageMagick-7.1.2-38-portable-Q16-HDRI-x64.7z"
-url_api = "https://api.github.com/repos/ImageMagick/ImageMagick/releases/assets/875963738"
+checksum = "sha256:5b7190371cac57d7670bab39b2b7b346149e918e86462519fcc0f1e1f917a895"
+url = "https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-39/ImageMagick-7.1.2-39-portable-Q16-HDRI-x64.7z"
+url_api = "https://api.github.com/repos/ImageMagick/ImageMagick/releases/assets/942667515"
 provenance = "github-attestations"
 
 [[tools."aqua:oxipng"]]
@@ -92,174 +92,175 @@ url = "https://github.com/oxipng/oxipng/releases/download/v10.2.1/oxipng-10.2.1-
 url_api = "https://api.github.com/repos/oxipng/oxipng/releases/assets/541679560"
 
 [[tools."github:getplumber/plumber"]]
-version = "0.7.39"
+version = "0.7.40"
 backend = "github:getplumber/plumber"
-specifiers = ["0.7.39"]
+specifiers = ["0.7.40"]
 
 [tools."github:getplumber/plumber"."platforms.linux-arm64"]
-checksum = "sha256:072f4ffa2d3d32d6629d65c299db44c597a3758d571fd37856cb69eb34f288de"
-url = "https://github.com/getplumber/plumber/releases/download/v0.7.39/plumber-linux-arm64"
-url_api = "https://api.github.com/repos/getplumber/plumber/releases/assets/902344963"
+checksum = "sha256:e6329709623ce07e4584d8eac264660d0c72b9d9de689f60c79af1a47108ecd3"
+url = "https://github.com/getplumber/plumber/releases/download/v0.7.40/plumber-linux-arm64"
+url_api = "https://api.github.com/repos/getplumber/plumber/releases/assets/924369277"
 provenance = "github-attestations"
 
 [tools."github:getplumber/plumber"."platforms.linux-arm64-musl"]
-checksum = "sha256:072f4ffa2d3d32d6629d65c299db44c597a3758d571fd37856cb69eb34f288de"
-url = "https://github.com/getplumber/plumber/releases/download/v0.7.39/plumber-linux-arm64"
-url_api = "https://api.github.com/repos/getplumber/plumber/releases/assets/902344963"
+checksum = "sha256:e6329709623ce07e4584d8eac264660d0c72b9d9de689f60c79af1a47108ecd3"
+url = "https://github.com/getplumber/plumber/releases/download/v0.7.40/plumber-linux-arm64"
+url_api = "https://api.github.com/repos/getplumber/plumber/releases/assets/924369277"
 provenance = "github-attestations"
 
 [tools."github:getplumber/plumber"."platforms.linux-x64"]
-checksum = "sha256:7e9f3fb216b18ba4b5b7baef8a751c95ec651d867820873907c17b52700ff375"
-url = "https://github.com/getplumber/plumber/releases/download/v0.7.39/plumber-linux-amd64"
-url_api = "https://api.github.com/repos/getplumber/plumber/releases/assets/902344955"
+checksum = "sha256:795610988b613014534eda98e6e3b503db8ce80f62287a08e3cb5b3faf7cc591"
+url = "https://github.com/getplumber/plumber/releases/download/v0.7.40/plumber-linux-amd64"
+url_api = "https://api.github.com/repos/getplumber/plumber/releases/assets/924369269"
 provenance = "github-attestations"
 
 [tools."github:getplumber/plumber"."platforms.linux-x64-musl"]
-checksum = "sha256:7e9f3fb216b18ba4b5b7baef8a751c95ec651d867820873907c17b52700ff375"
-url = "https://github.com/getplumber/plumber/releases/download/v0.7.39/plumber-linux-amd64"
-url_api = "https://api.github.com/repos/getplumber/plumber/releases/assets/902344955"
+checksum = "sha256:795610988b613014534eda98e6e3b503db8ce80f62287a08e3cb5b3faf7cc591"
+url = "https://github.com/getplumber/plumber/releases/download/v0.7.40/plumber-linux-amd64"
+url_api = "https://api.github.com/repos/getplumber/plumber/releases/assets/924369269"
 provenance = "github-attestations"
 
 [tools."github:getplumber/plumber"."platforms.macos-arm64"]
-checksum = "sha256:e053113b373f469a9b49c435d41de41070901900dd51cf6a02ae68898d89f56c"
-url = "https://github.com/getplumber/plumber/releases/download/v0.7.39/plumber-darwin-arm64"
-url_api = "https://api.github.com/repos/getplumber/plumber/releases/assets/902344958"
+checksum = "sha256:b94f69e16bff2ea46d345666d944a6bfa6e850f2fd57cd85c6eb4bc6588db416"
+url = "https://github.com/getplumber/plumber/releases/download/v0.7.40/plumber-darwin-arm64"
+url_api = "https://api.github.com/repos/getplumber/plumber/releases/assets/924369274"
 provenance = "github-attestations"
 
 [tools."github:getplumber/plumber"."platforms.macos-x64"]
-checksum = "sha256:b7931dd7987dfee77abcd4082811e867559cff5a60d75eb6d753a6e56ca9a5c9"
-url = "https://github.com/getplumber/plumber/releases/download/v0.7.39/plumber-darwin-amd64"
-url_api = "https://api.github.com/repos/getplumber/plumber/releases/assets/902344956"
+checksum = "sha256:3aff841c40fcade7ee682d41a30ccddf5980d917eb95bf53a65d630a70ea8d94"
+url = "https://github.com/getplumber/plumber/releases/download/v0.7.40/plumber-darwin-amd64"
+url_api = "https://api.github.com/repos/getplumber/plumber/releases/assets/924369268"
 provenance = "github-attestations"
 
 [tools."github:getplumber/plumber"."platforms.windows-x64"]
-checksum = "sha256:d51f1be1ce752cc1937bb9d1abde3e36437f12e13815e7f63433acfc138a1029"
-url = "https://github.com/getplumber/plumber/releases/download/v0.7.39/plumber-windows-amd64.exe"
-url_api = "https://api.github.com/repos/getplumber/plumber/releases/assets/902344959"
+checksum = "sha256:a2d0b1cd1d1f96a7739805606e2cde8ed43ce507b67da82369c1b2b00ddc052d"
+url = "https://github.com/getplumber/plumber/releases/download/v0.7.40/plumber-windows-amd64.exe"
+url_api = "https://api.github.com/repos/getplumber/plumber/releases/assets/924369271"
 provenance = "github-attestations"
 
 [[tools."http:dart-sass"]]
-version = "2.1.0"
+version = "2.3.0"
 backend = "http:dart-sass"
-specifiers = ["2.1.0"]
+specifiers = ["2.3.0"]
 
 [tools."http:dart-sass"."platforms.linux-arm64"]
-checksum = "sha256:f64c8bdc38f6265c7934cd418f190451e034b650a2f5b464c2e25bd7dd212d79"
-url = "https://github.com/sass/dart-sass/releases/download/2.1.0/dart-sass-2.1.0-linux-arm64.tar.gz"
+checksum = "sha256:18766acee2d07ad02a60177740948d075284c44d9b94bf37eff25a261f6d6e79"
+url = "https://github.com/sass/dart-sass/releases/download/2.3.0/dart-sass-2.3.0-linux-arm64.tar.gz"
 
 [tools."http:dart-sass"."platforms.linux-arm64-musl"]
-checksum = "sha256:f64c8bdc38f6265c7934cd418f190451e034b650a2f5b464c2e25bd7dd212d79"
-url = "https://github.com/sass/dart-sass/releases/download/2.1.0/dart-sass-2.1.0-linux-arm64.tar.gz"
+checksum = "sha256:18766acee2d07ad02a60177740948d075284c44d9b94bf37eff25a261f6d6e79"
+url = "https://github.com/sass/dart-sass/releases/download/2.3.0/dart-sass-2.3.0-linux-arm64.tar.gz"
 
 [tools."http:dart-sass"."platforms.linux-x64"]
-checksum = "blake3:42a05f63c86e1ddb48da116cdea2f902d42e644162b76f2e97b4da875c032c04"
-url = "https://github.com/sass/dart-sass/releases/download/2.1.0/dart-sass-2.1.0-linux-x64.tar.gz"
+checksum = "sha256:984ea3cd59de90485452afba0676abcce7e7bc218c37257c81271fa7e34cd268"
+url = "https://github.com/sass/dart-sass/releases/download/2.3.0/dart-sass-2.3.0-linux-x64.tar.gz"
 
 [tools."http:dart-sass"."platforms.linux-x64-musl"]
-checksum = "sha256:cafcf7b4688f452f5ac8ad0252bea53d611f8048eccb9e2c7a46249493192dd0"
-url = "https://github.com/sass/dart-sass/releases/download/2.1.0/dart-sass-2.1.0-linux-x64.tar.gz"
+checksum = "sha256:984ea3cd59de90485452afba0676abcce7e7bc218c37257c81271fa7e34cd268"
+url = "https://github.com/sass/dart-sass/releases/download/2.3.0/dart-sass-2.3.0-linux-x64.tar.gz"
 
 [tools."http:dart-sass"."platforms.macos-arm64"]
-checksum = "sha256:c636faa43d74b68fed6dd6d3a7359ce07c761c9040f2f97a91f6c0b1ff383ce4"
-url = "https://github.com/sass/dart-sass/releases/download/2.1.0/dart-sass-2.1.0-macos-arm64.tar.gz"
+checksum = "sha256:5dc4ae203f8d7718ea2e8514d3e9a9d5432348c6a9f9d7d77675778cbd9183cc"
+url = "https://github.com/sass/dart-sass/releases/download/2.3.0/dart-sass-2.3.0-macos-arm64.tar.gz"
 
 [tools."http:dart-sass"."platforms.macos-x64"]
-checksum = "sha256:52743aff37fa4027a56dc6c14be47a467906f161514d5da86378df8e5d3853f4"
-url = "https://github.com/sass/dart-sass/releases/download/2.1.0/dart-sass-2.1.0-macos-x64.tar.gz"
+checksum = "sha256:7ba9e8dca718ad37e37fda2c61986950150341affa52f77f1af61b15409c7915"
+url = "https://github.com/sass/dart-sass/releases/download/2.3.0/dart-sass-2.3.0-macos-x64.tar.gz"
 
 [tools."http:dart-sass"."platforms.windows-x64"]
-checksum = "sha256:2a663ea460f7d2458b979a1bb8892037cacff68171631d12ede6ab771678c40a"
-url = "https://github.com/sass/dart-sass/releases/download/2.1.0/dart-sass-2.1.0-windows-x64.zip"
+checksum = "sha256:9cebb985025c8aa9c8403d33573680fda6cd9c19e4de3457dea7d3bff0b6a7f2"
+url = "https://github.com/sass/dart-sass/releases/download/2.3.0/dart-sass-2.3.0-windows-x64.zip"
 
 [[tools.hugo]]
-version = "0.172.4"
+version = "0.173.2"
 backend = "aqua:gohugoio/hugo"
-specifiers = ["0.172.4"]
+specifiers = ["0.173.2"]
 
 [tools.hugo."platforms.linux-arm64"]
-checksum = "sha256:71d0878bd8bc87d4e7ea287286cba5d2d12bb54a81f58a630323fe425eb8c0a6"
+checksum = "sha256:403364b52817f753c4e14915b3f847e6ec4ece5c8628b21b8801c0cf1f7c7048"
 checksum_source = "mise-versions"
-url = "https://github.com/gohugoio/hugo/releases/download/v0.172.4/hugo_0.172.4_linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/901585372"
+url = "https://github.com/gohugoio/hugo/releases/download/v0.173.2/hugo_0.173.2_linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/952897883"
 
 [tools.hugo."platforms.linux-arm64-musl"]
-checksum = "sha256:71d0878bd8bc87d4e7ea287286cba5d2d12bb54a81f58a630323fe425eb8c0a6"
+checksum = "sha256:403364b52817f753c4e14915b3f847e6ec4ece5c8628b21b8801c0cf1f7c7048"
 checksum_source = "mise-versions"
-url = "https://github.com/gohugoio/hugo/releases/download/v0.172.4/hugo_0.172.4_linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/901585372"
+url = "https://github.com/gohugoio/hugo/releases/download/v0.173.2/hugo_0.173.2_linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/952897883"
 
 [tools.hugo."platforms.linux-x64"]
-checksum = "sha256:e7a5c3373338eea0dad89f13a612ea2885cf60b25d72f33ce772f4a6f9a82a14"
-url = "https://github.com/gohugoio/hugo/releases/download/v0.172.4/hugo_0.172.4_linux-amd64.tar.gz"
-url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/901585379"
+checksum = "sha256:39c0e752107a8c38249cc44d5202c702b449a691619f977c4d011bec052c8d02"
+checksum_source = "mise-versions"
+url = "https://github.com/gohugoio/hugo/releases/download/v0.173.2/hugo_0.173.2_linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/952897878"
 
 [tools.hugo."platforms.linux-x64-musl"]
-checksum = "sha256:e7a5c3373338eea0dad89f13a612ea2885cf60b25d72f33ce772f4a6f9a82a14"
+checksum = "sha256:39c0e752107a8c38249cc44d5202c702b449a691619f977c4d011bec052c8d02"
 checksum_source = "mise-versions"
-url = "https://github.com/gohugoio/hugo/releases/download/v0.172.4/hugo_0.172.4_linux-amd64.tar.gz"
-url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/901585379"
+url = "https://github.com/gohugoio/hugo/releases/download/v0.173.2/hugo_0.173.2_linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/952897878"
 
 [tools.hugo."platforms.macos-arm64"]
-checksum = "sha256:d32965a69a149b006b2ae404092cf992e02f37e00e7aa1b01f889dda4e90cd22"
+checksum = "sha256:c822d34d40f5bb0c81e47aff7d720d12824a4df3245689312f50be4eb135103a"
 checksum_source = "mise-versions"
-url = "https://github.com/gohugoio/hugo/releases/download/v0.172.4/hugo_0.172.4_darwin-universal.pkg"
-url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/901585625"
+url = "https://github.com/gohugoio/hugo/releases/download/v0.173.2/hugo_0.173.2_darwin-universal.pkg"
+url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/952898422"
 
 [tools.hugo."platforms.macos-x64"]
-checksum = "sha256:d32965a69a149b006b2ae404092cf992e02f37e00e7aa1b01f889dda4e90cd22"
+checksum = "sha256:c822d34d40f5bb0c81e47aff7d720d12824a4df3245689312f50be4eb135103a"
 checksum_source = "mise-versions"
-url = "https://github.com/gohugoio/hugo/releases/download/v0.172.4/hugo_0.172.4_darwin-universal.pkg"
-url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/901585625"
+url = "https://github.com/gohugoio/hugo/releases/download/v0.173.2/hugo_0.173.2_darwin-universal.pkg"
+url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/952898422"
 
 [tools.hugo."platforms.windows-x64"]
-checksum = "sha256:6f4c8a341bad6dde90ecd449d2e1af2a9e4f04ec5f1eb2e991b340d5052414fe"
+checksum = "sha256:21358ce6fb3f55c34d029aab1be4b25026438f5bf370a6edff2f1f7ee7165052"
 checksum_source = "mise-versions"
-url = "https://github.com/gohugoio/hugo/releases/download/v0.172.4/hugo_0.172.4_windows-amd64.zip"
-url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/901585721"
+url = "https://github.com/gohugoio/hugo/releases/download/v0.173.2/hugo_0.173.2_windows-amd64.zip"
+url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/952898992"
 
 [[tools.usage]]
-version = "7.6.0"
+version = "7.8.0"
 backend = "packslip:github.com/jdx/usage"
-specifiers = ["7.6.0"]
+specifiers = ["7.8.0"]
 
 [tools.usage."platforms.linux-arm64"]
-checksum = "sha256:bcbea19bc49173ad76256a19bb0daecf359f50da3af4744595441a753e9c8880"
-url = "https://github.com/jdx/usage/releases/download/v7.6.0/usage-aarch64-unknown-linux-gnu.tar.gz"
+checksum = "sha256:859abde809565d648568b1f5157886e7c79e41e547fb428771bfdb0548ef1d72"
+url = "https://github.com/jdx/usage/releases/download/v7.8.0/usage-aarch64-unknown-linux-gnu.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/usage/.github/workflows/publish-cli.yml"
 repository_ids = { repository = "677629099" }
 
 [tools.usage."platforms.linux-arm64-musl"]
-checksum = "sha256:f394689a194b95fc6b8132c0224eb932c415dba33492f33a5b2f8a0f05edfdb4"
-url = "https://github.com/jdx/usage/releases/download/v7.6.0/usage-aarch64-unknown-linux-musl.tar.gz"
+checksum = "sha256:db9e9c643ad735741fa4256b57a99e332f68f9e9f4fc6ef66c4f8e097e56ba04"
+url = "https://github.com/jdx/usage/releases/download/v7.8.0/usage-aarch64-unknown-linux-musl.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/usage/.github/workflows/publish-cli.yml"
 repository_ids = { repository = "677629099" }
 
 [tools.usage."platforms.linux-x64"]
-checksum = "sha256:52a3ccd6dc782c8a96dc16ee6984ff687f652f4f5467d5486dd4a2897a4f566b"
-url = "https://github.com/jdx/usage/releases/download/v7.6.0/usage-x86_64-unknown-linux-gnu.tar.gz"
+checksum = "sha256:97b075ec81689095b98e5235d4514bba7537df8bcb0977fbe1a9c3aa42877b51"
+url = "https://github.com/jdx/usage/releases/download/v7.8.0/usage-x86_64-unknown-linux-gnu.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/usage/.github/workflows/publish-cli.yml"
 repository_ids = { repository = "677629099" }
 
 [tools.usage."platforms.linux-x64-musl"]
-checksum = "sha256:7354c5aa21fef7f3f2d29c8de5e8ad9b646aa54aad53a6fbee6f51939d5883ca"
-url = "https://github.com/jdx/usage/releases/download/v7.6.0/usage-x86_64-unknown-linux-musl.tar.gz"
+checksum = "sha256:8ffecc05a3d57eca09b4de089b57a2d505594d3ca728feb4635c55d5b796a563"
+url = "https://github.com/jdx/usage/releases/download/v7.8.0/usage-x86_64-unknown-linux-musl.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/usage/.github/workflows/publish-cli.yml"
 repository_ids = { repository = "677629099" }
 
 [tools.usage."platforms.macos-arm64"]
-checksum = "sha256:d6175430b426aa5c238dc330b97d3fcab6e5ea666d45387482b1fd8d297bb958"
-url = "https://github.com/jdx/usage/releases/download/v7.6.0/usage-universal-apple-darwin.tar.gz"
+checksum = "sha256:a466b6ee8c69b23f15b1dfba0dbe83259cd47ef1d99671d2fcf45036a6d895f6"
+url = "https://github.com/jdx/usage/releases/download/v7.8.0/usage-universal-apple-darwin.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/usage/.github/workflows/publish-cli.yml"
 repository_ids = { repository = "677629099" }
 
 [tools.usage."platforms.macos-x64"]
-checksum = "sha256:d6175430b426aa5c238dc330b97d3fcab6e5ea666d45387482b1fd8d297bb958"
-url = "https://github.com/jdx/usage/releases/download/v7.6.0/usage-universal-apple-darwin.tar.gz"
+checksum = "sha256:a466b6ee8c69b23f15b1dfba0dbe83259cd47ef1d99671d2fcf45036a6d895f6"
+url = "https://github.com/jdx/usage/releases/download/v7.8.0/usage-universal-apple-darwin.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/usage/.github/workflows/publish-cli.yml"
 repository_ids = { repository = "677629099" }
 
 [tools.usage."platforms.windows-x64"]
-checksum = "sha256:b7c8b703de8679729c705016e802796dbb813d34f032cf1778057cefd7c50f03"
-url = "https://github.com/jdx/usage/releases/download/v7.6.0/usage-x86_64-pc-windows-msvc.zip"
+checksum = "sha256:b3b9eeae4f081f4ea3e64d1caecdaabf232db78f7eda259561088615e5255818"
+url = "https://github.com/jdx/usage/releases/download/v7.8.0/usage-x86_64-pc-windows-msvc.zip"
 signer = "sigstore-oidc:https://github.com/jdx/usage/.github/workflows/publish-cli.yml"
 repository_ids = { repository = "677629099" }

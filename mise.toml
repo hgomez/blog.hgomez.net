@@ -11,18 +11,18 @@
 # for its arguments and flags.
 
 [tools]
-hugo = "0.172.4"
-usage = "7.6.0"
+hugo = "0.173.2"
+usage = "7.8.0"
 # Plumber (getplumber.io): CI/CD security posture scanner for GitHub Actions.
-"github:getplumber/plumber" = "0.7.39"
+"github:getplumber/plumber" = "0.7.40"
 # Image optimization tools (used by the `images` task).
-"aqua:imagemagick" = "7.1.2-38"
+"aqua:imagemagick" = "7.1.2-39"
 "aqua:oxipng" = "10.2.1"
 
 # Dart Sass has no aqua/registry package with glibc-compatible binaries,
 # so it is installed from the official GitHub release via the http backend.
 [tools."http:dart-sass"]
-version = "2.1.0"
+version = "2.3.0"
 url = "https://github.com/sass/dart-sass/releases/download/{{ version }}/dart-sass-{{ version }}-{{ os() }}-{{ arch() }}.tar.gz"
 bin_path = "dart-sass"
 

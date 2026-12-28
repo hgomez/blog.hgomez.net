@@ -4,7 +4,7 @@
 # artifact bundle (JSON report, PBOM, CycloneDX SBOM).
 #
 # The action is pinned by commit SHA (per Plumber's own recommendation);
-# the SHA below corresponds to release v0.7.38.
+# the SHA below corresponds to release v0.7.40.
 name: Plumber
 
 on:
@@ -33,9 +33,9 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Scan with Plumber
-        uses: getplumber/plumber@09facb2dc36d715eaa31dc0a4a97008cde99cf5e # v0.7.39
+        uses: getplumber/plumber@f2818a49b87f65b0b8f73c6bd5d255a4ac6f194d # v0.7.40
         with:
-          version: v0.7.39
+          version: v0.7.40
           # Gate the CI on the Plumber Score (A-E); tighten to "A" if desired.
           min-score: "B"
           # Uncomment to publish the public Plumber Score badge:
