@@ -43,3 +43,7 @@ Guidance for coding agents working in this repository. Humans: see `README.md`.
 
 - Commit messages: short imperative summary, e.g. `Add article: ...`, `Slim the repo and fix legacy content issues`.
 - Only `content/`, config, tasks, docs — never build output.
+
+## Pull requests
+
+- PR titles and bodies must be written in **English** (the site, docs and commit history are all in English).
