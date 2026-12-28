@@ -10,6 +10,8 @@ image = 'sandbox-strata-pi-working.png'
 
 pi runs coding agents against local and remote models, and on my Fedora 45 machine I wanted the agent to work in a sandbox: a rootless Podman container, a dedicated non-root user, and no host credentials baked into the image. This post walks through the whole setup: the container image (pi-sandbox), the launcher script (pi-box), how secrets are injected, how state persists across restarts, how to reset to a clean slate, and what turned out to be true about clipboard access from inside the container (spoiler: OSC 52 does not work on VTE 8403).
 
+It is preferable not to give a coding agent full access to your working environment. Agent activity should be isolated as much as possible: its own workspace, its own credentials, no reach into the rest of the machine. The report [What Does Claude Actually See?](https://github.com/LiteLoaderCC/claude-risk-control-report/blob/main/README.en.md), a field guide to client-side risk-control reporting in Claude Desktop and Claude Code CLI, decided me to look at how to isolate pi.dev best. In the end, pi.dev only gets a limited PAT scoped to the work it has to do, inside the sandbox, and the models stay on the host.
+
 ## Why a sandbox at all
 
 - Agents run arbitrary commands. A container isolates filesystem writes, and rootless Podman keeps the whole thing user-owned, no daemon as root.
