@@ -30,7 +30,7 @@ It is based on Fedora 45 with a dedicated non-root agent user (`uid 1000`) and `
 
 Key points from the build:
 
-- **Toolchain pinning.** Python 3 stays available for agent operations, alongside a C/C++ toolchain for building native deps. Node (26.15.1), pi (1.12.0), gh (2.108.0), Go (1.27.5), and Plumber (0.7.40) are pinned through `ARG` values and installed via mise, so every rebuild is reproducible. Rust comes from the official rustup script, and the `PATH` puts cargo ahead of the mise shims explicitly.
+- **Toolchain pinning.** Python 3 stays available for agent operations, alongside a C/C++ toolchain for building native deps. Node (26.15.1), pi (1.12.0), gh (2.108.0), Go (1.27.5), Rust (1.101.0), and Plumber (0.7.40) are pinned through `ARG` values and installed via mise, so every rebuild is reproducible. Rust now goes through mise like every other toolchain, and the `PATH` puts the mise shims ahead of cargo explicitly.
 - **Extension seeding.** The extensions in `PI_EXTENSIONS` (`npm:pi-requesty-provider`, `npm:pi-strata`, `npm:pi-token-speed`) are pre-seeded into `/opt/pi-seed` during the build, one by one, with `pi install --no-approve` and `PI_CODING_AGENT_DIR` pointed at the seed directory. That avoids runtime network installs on every cold start. The seed lives outside `/home/agent/.pi` so persistent volume mounts do not mask it. The `:src` suffix in `[Extensions]` reflects source/manifest-backed loading, not a broken symlink.
 - **Build log hygiene.** `NPM_CONFIG_UPDATE_NOTIFIER=false` (and `npm_config_update_notifier=false`) silences npm upgrade notices during seeding. Upgrading global npm (11.21.3 to 12.2.3 for instance) is optional, do it only when a concrete resolver, npx, or security issue demands it.
 
@@ -48,7 +48,7 @@ pi-box lives at `~/.local/bin/pi-box` and starts the container. Its mechanics:
 - **Entry point override.** The image's `ENTRYPOINT ["pi"]` is replaced with `--entrypoint bash`, and a bootstrap script is passed with `-c`. That bootstrap:
   - loads secrets from `/run/secrets/pi_*` into the environment when the variables are not already set;
   - bootstraps or repairs mise if the persistent volume masked the shims (copy from `/opt/mise-seed`, or reinstall and reshim);
-  - normalizes `PATH` (cargo first, then mise shims) and verifies both required directories are present, failing loudly otherwise;
+  - normalizes `PATH` (mise shims first, then cargo) and verifies both required directories are present, failing loudly otherwise;
   - runs `gh auth setup-git` only when `GH_TOKEN` is set;
   - seeds `/opt/pi-seed/npm` into `~/.pi/npm` only if it does not exist yet, preserving local installs;
   - merges `settings.json` from the seed non-destructively with `jq`, unioning the `packages` lists instead of overwriting;
