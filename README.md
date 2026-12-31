@@ -12,7 +12,7 @@ for both humans and agents:
 
 - **Hugo** 0.173.2
 - **Dart Sass** 2.3.0 (installed from the official release via mise's `http` backend; Hugo calls `sass --embedded`, so the native build is required)
-- **usage** 7.8.0 (the task scripts are [Usage specs](https://usage.jdx.dev))
+- **usage** 8.0.0 (the task scripts are [Usage specs](https://usage.jdx.dev))
 - **Plumber** 0.7.40 ([getplumber.io](https://getplumber.io)) — CI/CD security scanner, installed from GitHub releases via mise's `github` backend
 - **ImageMagick** + **oxipng** (the `images` maintenance task)
 - **Theme**: hugo-theme-stack v4.0.4, vendored in `themes/`
